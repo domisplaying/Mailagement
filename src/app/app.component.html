@@ -3,24 +3,11 @@
     <div class="navbar-header">
       <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
         <ul class="nav navbar-nav">
-          <li><a class="nav-link">Login</a></li>
-          <li><a class="nav-link">Sign Up</a></li>
+          <li><a class="nav-link" routerLink="/login" routerLinkActive="activate">Login</a></li>
+          <li><a class="nav-link" routerLink="/signup" routerLinkActive="activate">Sign Up</a></li>
         </ul>
       </div>
     </div>
   </div>
 </nav>
-<div class="container" ngClass="mainPage">
-  <div class="row">
-    <h1>Hello there!</h1>
-  </div>
-</div>
-<div class="container" ngClass="bottomNavigation">
-  <div class="row">
-    <ul>
-      <li>History</li>
-      <li>Send mail</li>
-      <li>Online store</li>
-    </ul>
-  </div>
-</div>
+<router-outlet></router-outlet>
