@@ -12,6 +12,8 @@ import { LogInComponent } from './components/log-in/log-in.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { HistoryComponent } from './components/history/history.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { SendMailComponent } from './components/send-mail/send-mail.component';
+import { OnlineStoreComponent } from './components/online-store/online-store.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +22,9 @@ import { NavbarComponent } from './components/navbar/navbar.component';
     SignUpComponent,
     LogInComponent,
     HistoryComponent,
-    NavbarComponent
+    NavbarComponent,
+    SendMailComponent,
+    OnlineStoreComponent
   ],
   imports: [
     BrowserModule,
