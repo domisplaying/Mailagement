@@ -1,0 +1,55 @@
+.container-fluid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 25px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container-fluid .mybutton {
+    height: 50px;
+    width: 20%;
+    margin-top: 25px;
+    margin-left: 40%;
+    margin-right: 40%;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.container-fluid .user-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px 0 12px 0;
+}
+.user-details .input-box{
+    margin-bottom: 25px;
+    width: calc(100% / 2 - 20px);
+}
+.input-box span.details{
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.user-details .input-box input{
+    height: 45px;
+    width: 100%;
+    outline: none;
+    font-size: 16px;
+    border-radius: 5px;
+    padding-left: 15px;
+    border: 1px solid #ccc;
+    border-bottom-width: 2px;
+    transition: all 0.3s ease;
+}
+.user-details .input-box input:focus,
+.user-details .input-box input:valid{
+    border-color: #830E0D;
+}

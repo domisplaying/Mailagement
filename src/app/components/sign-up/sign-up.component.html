@@ -1,1 +1,34 @@
-<p>sign-up works!</p>
+<div class="container-fluid signUpForm">
+    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" >
+        <div class="title">Signup</div>
+        <div class="content">
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Username</span>
+                    <input type="text" formControlName="username" id="username" placeholder="Enter your username">
+                </div>
+                <div class="input-box">
+                    <span class="details">First Name</span>
+                    <input type="text" formControlName="firstName" id="firstName" placeholder="Enter your first name">
+                </div>
+                <div class="input-box">
+                    <span class="details">Address</span>
+                    <input type="text" formControlName="address" id="address" placeholder="Enter your address">
+                </div>
+                <div class="input-box">
+                    <span class="details">Last Name</span>
+                    <input type="text" formControlName="lastName" id="lastName" placeholder="Enter your last name">
+                </div>
+                <div class="input-box">
+                    <span class="details">Password</span>
+                    <input type="password" formControlName="password" id="password" placeholder="Enter your password">
+                </div>
+                <div class="input-box">
+                    <span class="details">Email</span>
+                    <input type="email" formControlName="email" id="email" placeholder="Enter your email">
+                </div>
+            </div>
+        </div>
+        <button class="mybutton" type="submit">Register</button>
+    </form>
+</div>
