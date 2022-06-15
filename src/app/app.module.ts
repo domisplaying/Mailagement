@@ -8,7 +8,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 
 import { AppComponent } from './app.component';
-import { MainPageBodyComponent } from './components/main-page-body/main-page-body.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { LogInComponent } from './components/log-in/log-in.component';
 import { HistoryComponent } from './components/history/history.component';
@@ -21,7 +20,6 @@ import { UserService } from './services/user.service';
 @NgModule({
   declarations: [
     AppComponent,
-    MainPageBodyComponent,
     SignUpComponent,
     LogInComponent,
     HistoryComponent,

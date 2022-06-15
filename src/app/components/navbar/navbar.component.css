@@ -4,3 +4,19 @@
 .mat-toolbar {
     background: #005477;
 }
+.navbar-center {
+    margin-top: 12px;
+    position: absolute;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+.homeImage {
+    height: 40px;
+}
+.navbarTitle {
+    margin-top: 3px;
+    margin-left: 2px;
+    float: right;
+}
