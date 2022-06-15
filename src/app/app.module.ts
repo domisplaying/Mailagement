@@ -16,6 +16,8 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { SendMailComponent } from './components/send-mail/send-mail.component';
 import { OnlineStoreComponent } from './components/online-store/online-store.component';
 
+import { UserService } from './services/user.service';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -36,7 +38,7 @@ import { OnlineStoreComponent } from './components/online-store/online-store.com
     MatToolbarModule,
     MatButtonModule
   ],
-  providers: [],
+  providers: [UserService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
