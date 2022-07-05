@@ -5,6 +5,7 @@ export class myUser {
     firstName!: string;
     lastName!: string;
     email!: string;
+    roles!: string;
 
     constructor() {}
 }

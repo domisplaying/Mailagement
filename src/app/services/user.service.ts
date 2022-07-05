@@ -13,7 +13,8 @@ export class UserService {
       password: "password",
       firstName: "Dominic",
       lastName: "Frias",
-      email: "dominic.frias@gmail.com"
+      email: "dominic.frias@gmail.com",
+      roles: "user"
     },
     {
       username: "Sariya",
@@ -21,7 +22,8 @@ export class UserService {
       password: "IAMSARIYA",
       firstName: "Sariya",
       lastName: "Cho",
-      email: "sariya@gmail.com"
+      email: "sariya@gmail.com",
+      roles: "admin"
     }
   ];
 

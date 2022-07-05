@@ -40,6 +40,7 @@ export class SignUpComponent implements OnInit {
     this.newUser.firstName = this.signUpForm.value.firstName;
     this.newUser.lastName = this.signUpForm.value.lastName;
     this.newUser.email = this.signUpForm.value.email;
+    this.newUser.roles = "user";
 
     this.userService.addUser(this.newUser);
     this.signUpForm.reset();

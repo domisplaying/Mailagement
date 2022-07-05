@@ -14,6 +14,8 @@ import { HistoryComponent } from './components/history/history.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { SendMailComponent } from './components/send-mail/send-mail.component';
 import { OnlineStoreComponent } from './components/online-store/online-store.component';
+import { UsersComponent } from './components/users/users.component';
+import { FeedbackComponent } from './components/feedback/feedback.component';
 
 import { UserService } from './services/user.service';
 
@@ -25,7 +27,9 @@ import { UserService } from './services/user.service';
     HistoryComponent,
     NavbarComponent,
     SendMailComponent,
-    OnlineStoreComponent
+    OnlineStoreComponent,
+    UsersComponent,
+    FeedbackComponent
   ],
   imports: [
     BrowserModule,
