@@ -4,4 +4,5 @@ export class inStock {
     quantity!: number;
     price!: number;
     cart!: number;
+    image!: string;
 }

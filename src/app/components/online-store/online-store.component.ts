@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
@@ -10,18 +9,13 @@ import { inStock } from 'src/app/models/inStock';
   styleUrls: ['./online-store.component.css']
 })
 export class OnlineStoreComponent implements OnInit {
-  onlineStoreForm!: FormGroup;
   totalPrice: number = 0;
   availableStock!: inStock[];
 
-  constructor(private fb: FormBuilder, private modalService: NgbModal, private stockService: StockService) { }
+  constructor(private modalService: NgbModal, private stockService: StockService) { }
 
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
-    this.onlineStoreForm = this.fb.group({
-      username: "",
-      password: ""
-    })
   }
   upQuantity(item: any) {
     if (item.cart < item.quantity) {
@@ -44,7 +38,11 @@ export class OnlineStoreComponent implements OnInit {
   }
 
   onSubmit() {
-    alert("Has been submitted");
+    console.log(this.availableStock);
+    for (let i = 0; i < this.availableStock.length; i ++) { //clear the cart
+      this.availableStock[i].cart = 0;
+    }
+    this.totalPrice = 0;
   }
 
 }

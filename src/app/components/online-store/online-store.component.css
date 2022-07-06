@@ -14,7 +14,6 @@
 }
 .container-fluid .text {
     font-size: 25px;
-    font-weight: 500;
     margin-bottom: 25px;
     display: flex;
     align-items: center;
@@ -45,4 +44,22 @@
 .buttonImage {
     height: 40px;
     margin: 5px;
+}
+.mybutton {
+    height: 50px;
+    width: 20%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.spacing {
+    flex: 1 1 auto;
+}
+.modalText {
+    font-size: 25px;
 }
