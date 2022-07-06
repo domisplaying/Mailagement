@@ -8,6 +8,7 @@ export class UserService {
 
   private listOfUsers: myUser[] = [
     {
+      id: 1,
       username: "domisplaying",
       address: "MyHouse",
       password: "password",
@@ -17,6 +18,7 @@ export class UserService {
       roles: "user"
     },
     {
+      id: 2,
       username: "Sariya",
       address: "houseStreet",
       password: "IAMSARIYA",

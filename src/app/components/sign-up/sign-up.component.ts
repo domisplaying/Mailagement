@@ -34,6 +34,7 @@ export class SignUpComponent implements OnInit {
   onSubmit() {
     this.newUser = new myUser();
 
+    this.newUser.id = 3;
     this.newUser.username = this.signUpForm.value.username;
     this.newUser.address = this.signUpForm.value.address;
     this.newUser.password = this.signUpForm.value.password;

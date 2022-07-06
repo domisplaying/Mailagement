@@ -1,4 +1,5 @@
 export class myUser {
+    id!: number;
     username!: string;
     address!: string;
     password!: string;

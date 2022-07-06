@@ -1,0 +1,48 @@
+.onlineStoreForm{
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container-fluid .text {
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.itemBox {
+    height: 80px;
+    width: 800px;
+    border: 2px solid;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    background-color: white;
+    display: flex;
+    align-items: center; 
+    font-size: 25px
+}
+.itemImage {
+    height: 60px;
+    width: 120px;
+    float: left;
+    margin-right: 8px;
+}
+.itemQuantity {
+    font-size: 40px;
+    margin-left: 330px;
+    margin-top: 11px;
+}
+.buttonImage {
+    height: 40px;
+    margin: 5px;
+}
