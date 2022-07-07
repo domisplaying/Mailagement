@@ -1,1 +1,41 @@
-<p>send-mail works!</p>
+<div class="container-fluid sendMailForm">
+    <div class="title">Send Mail</div>
+    <div class="container-fluid itemBox">
+        <button class="navButtonActivated" type="button"></button>
+        <p class="text">Send a physical mail</p>
+        <div class="divider" type="button"></div>
+        <div class="spacing"></div>
+        <button class="navButton"></button>
+        <p class="text">Upload mail to be printed</p>
+    </div>
+    <div class="container-fluid signUpForm">
+        <form>
+            <div class="content">
+                <div class="user-details">
+                    <div class="input-box">
+                        <p class="title">Your details</p>
+                        <span class="details">Sender's name</span>
+                        <input type="text" formControlName="senderName" id="senderName" placeholder="Your name">
+                    </div>
+                    <div class="input-box">
+                        <p class="title">Receiver's details</p>
+                        <span class="details">Sender's address</span>
+                        <input type="text" formControlName="senderAddress" id="senderAddress"
+                            placeholder="Your address">
+                    </div>
+                    <div class="input-box">
+                        <span class="details">Receiver's name</span>
+                        <input type="password" formControlName="receiverName" id="receiverName"
+                            placeholder="Name of the receiver of the mail">
+                    </div>
+                    <div class="input-box">
+                        <span class="details">Receiver's address</span>
+                        <input type="email" formControlName="receiverAddress" id="receiverAddress"
+                            placeholder="Address of the receiver of the mail">
+                    </div>
+                </div>
+            </div>
+            <button class="mybutton" type="submit">Submit</button>
+        </form>
+    </div>
+</div>
