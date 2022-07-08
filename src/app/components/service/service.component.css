@@ -3,7 +3,6 @@
     align-items: center;
     padding: 30px;
     background-color: #B2BEB5; 
-    position: relative;
 }
 .container-fluid .title {
     font-size: 35px;
@@ -60,7 +59,7 @@
     position: absolute;
     left: 50%;
 }
-.container-fluid .mybutton {
+.mybutton {
     height: 50px;
     width: 20%;
     margin-top: 25px;
@@ -99,4 +98,19 @@
 .user-details .input-box input:focus,
 .user-details .input-box input:valid{
     border-color: #830E0D;
+}
+.itemImage {
+    height: 60px;
+    width: 120px;
+    float: left;
+    margin-right: 8px;
+}
+.itemQuantity {
+    font-size: 40px;
+    margin-left: 330px;
+    margin-top: 11px;
+}
+.buttonImage {
+    height: 40px;
+    margin: 5px;
 }

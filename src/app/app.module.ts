@@ -12,12 +12,11 @@ import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { LogInComponent } from './components/log-in/log-in.component';
 import { HistoryComponent } from './components/history/history.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
-import { SendMailComponent } from './components/send-mail/send-mail.component';
-import { OnlineStoreComponent } from './components/online-store/online-store.component';
 import { UsersComponent } from './components/users/users.component';
 import { FeedbackComponent } from './components/feedback/feedback.component';
 
 import { UserService } from './services/user.service';
+import { ServiceComponent } from './components/service/service.component';
 
 @NgModule({
   declarations: [
@@ -26,10 +25,9 @@ import { UserService } from './services/user.service';
     LogInComponent,
     HistoryComponent,
     NavbarComponent,
-    SendMailComponent,
-    OnlineStoreComponent,
     UsersComponent,
-    FeedbackComponent
+    FeedbackComponent,
+    ServiceComponent
   ],
   imports: [
     BrowserModule,
