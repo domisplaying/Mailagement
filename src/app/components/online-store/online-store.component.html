@@ -31,9 +31,26 @@
   </div>
   <div class="modal-footer">
     <button mat-raised-button color="primary" routerLink="/onlineStore" routerLinkActive="activate"
-      (click)="modal.close('Save click'); onSubmit();">Yes</button>
+      (click)="modal.close('Save click'); onSubmit(); open(purchaseSuccessful)">Yes</button>
     <div class="spacing"></div>
     <button mat-raised-button color="warn" routerLink="/onlineStore" routerLinkActive="activate"
       (click)="modal.close('Save click');">No</button>
+  </div>
+</ng-template>
+
+<ng-template #purchaseSuccessful let-modal>
+  <div class="modal-header text-center">
+    <p class="modal-title w-100 modalText">Successful</p>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body text-center">
+    <p class="modal-title w-100 modalText">Purchase has been made successfully</p>
+  </div>
+  <div class="modal-footer">
+    <button mat-raised-button color="primary" routerLink="/onlineStore" routerLinkActive="activate"
+      (click)="modal.close('Save click');">Ok</button>
+    <div class="spacing"></div>
   </div>
 </ng-template>

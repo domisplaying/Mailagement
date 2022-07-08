@@ -1,15 +1,15 @@
 <div class="container-fluid sendMailForm">
     <div class="title">Send Mail</div>
     <div class="container-fluid itemBox">
-        <button class="navButtonActivated" type="button"></button>
+        <button class='navButton' type="button" (click)="sendMail()">X</button>
         <p class="text">Send a physical mail</p>
-        <div class="divider" type="button"></div>
+        <div class="divider"></div>
         <div class="spacing"></div>
-        <button class="navButton"></button>
+        <button class='navButton' type="button" (click)="uploadMail()">X</button>
         <p class="text">Upload mail to be printed</p>
     </div>
-    <div class="container-fluid signUpForm">
-        <form>
+    <div class="container-fluid" *ngIf="physicalMail">
+        <form [formGroup]="sendMailForm">
             <div class="content">
                 <div class="user-details">
                     <div class="input-box">
@@ -19,14 +19,14 @@
                     </div>
                     <div class="input-box">
                         <p class="title">Receiver's details</p>
-                        <span class="details">Sender's address</span>
-                        <input type="text" formControlName="senderAddress" id="senderAddress"
-                            placeholder="Your address">
-                    </div>
-                    <div class="input-box">
                         <span class="details">Receiver's name</span>
                         <input type="password" formControlName="receiverName" id="receiverName"
                             placeholder="Name of the receiver of the mail">
+                    </div>
+                    <div class="input-box">
+                        <span class="details">Sender's address</span>
+                        <input type="text" formControlName="senderAddress" id="senderAddress"
+                            placeholder="Your address">
                     </div>
                     <div class="input-box">
                         <span class="details">Receiver's address</span>
@@ -35,6 +35,32 @@
                     </div>
                 </div>
             </div>
+            <p class="title">Price</p>
+            <p class="text">Delivery service: $5.00</p>
+            <button class="mybutton" type="submit">Submit</button>
+        </form>
+    </div>
+    <div class="container-fluid" *ngIf="!physicalMail">
+        <form>
+            <div class="content">
+                <div class="user-details">
+                    <div class="input-box">
+                        <p class="title">Upload a file</p>
+                    </div>
+                    <div class="input-box">
+                        <p class="title">Receiver's details</p>
+                        <span class="details">Receiver's name</span>
+                        <input type="password" formControlName="receiverName" id="receiverName"
+                            placeholder="Name of the receiver of the mail">
+                        <p class="spacing10"></p>
+                        <span class="details">Receiver's address</span>
+                        <input type="email" formControlName="receiverAddress" id="receiverAddress"
+                            placeholder="Address of the receiver of the mail">
+                    </div>
+                </div>
+            </div>
+            <p class="title">Price</p>
+            <p class="text">Delivery service: $5.00</p>
             <button class="mybutton" type="submit">Submit</button>
         </form>
     </div>

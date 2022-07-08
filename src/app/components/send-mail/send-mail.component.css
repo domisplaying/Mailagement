@@ -34,8 +34,8 @@
     font-size: 25px
 }
 .navButtonActivated {
-    height: 50px;
-    width: 50px;
+    height: 45px;
+    width: 45px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -43,8 +43,8 @@
     border: transparent;
 }
 .navButton {
-    height: 50px;
-    width: 50px;
+    height: 45px;
+    width: 45px;
     display: flex;
     align-items: center;
     justify-content: center;
