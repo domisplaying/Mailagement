@@ -32,7 +32,7 @@ export class UserService {
   constructor() { }
 
   getUsers(): myUser[] {
-    return this.listOfUsers
+    return this.listOfUsers;
   }
 
   addUser(item: myUser): void {

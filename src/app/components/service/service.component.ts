@@ -3,7 +3,9 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
-import { myUser } from 'src/app/models/myUser';
+import { ServiceService } from 'src/app/services/service.service';
+import { mail } from 'src/app/models/mail';
+import { purchases } from 'src/app/models/purchases';
 
 @Component({
   selector: 'app-service',
@@ -14,45 +16,121 @@ export class ServiceComponent implements OnInit {
   totalPrice: number = 0;
   availableStock!: inStock[];
   sendMailForm!: FormGroup;
+  purchaseForm!: FormGroup;
+  newMail!: mail;
+  newPurchase!: purchases
   physicalMail: boolean = true;
+  today: any = new Date();
+  itemsBought: Array<string> = [];
+  itemsBoughtQuantity: Array<number> = [];
+  itemIndex!: number;
 
   constructor(private fb: FormBuilder,
-    private modalService: NgbModal, private stockService: StockService) { }
+    private modalService: NgbModal, private stockService: StockService, private serviceService: ServiceService) { }
 
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
     this.sendMailForm = this.fb.group({
-      senderName: "",
-      senderAddress: "",
+      id: 4,
+      userId: 3,
+      type: "",
+      date: "",
+      senderNameMail: "",
+      senderAddressMail: "",
+      receiverNameMail: "",
+      receiverAddressMail: "",
+      price: 0
+    })
+    this.purchaseForm = this.fb.group({
+      id: 0,
+      userId: 3,
+      type: "",
+      date: "",
+      items: [],
+      quantity: [],
       receiverName: "",
-      receiverAddress: ""
+      receiverAddress: "",
+      price: 0
     })
   }
   //online store
   upQuantity(item: any) {
-    if (item.cart < item.quantity) {
+    if (item.cart < item.quantity) { //items purchased cannot be more than the amount in stock
       item.cart++
       item.quantity = item.quantity - 1
       this.totalPrice += item.price
+      if (item.cart == 1) {
+        this.itemsBought.push(item.name);
+        this.itemsBoughtQuantity.push(item.cart);
+      }
+      this.itemIndex = this.itemsBought.indexOf(item.name); //since indexes of itemBought and itemBoughtQuantity are the same
+      this.itemsBoughtQuantity[this.itemIndex] = item.cart; //can be used to update the itemBoughtQuantity
+      console.log(this.itemsBought);
+      console.log(this.itemsBoughtQuantity);
     }
   }
   downQuantity(item: any) {
-    if(item.cart > 0) {
+    if (item.cart > 0) { //items purchased cannot be below 0
       item.cart--
       item.quantity = item.quantity + 1
       this.totalPrice -= item.price
+      if (item.cart != 0) {
+        this.itemIndex = this.itemsBought.indexOf(item.name);
+        this.itemsBoughtQuantity[this.itemIndex] = item.cart; 
+      }
+      else {
+        this.itemIndex = this.itemsBought.indexOf(item.name); //find the index of the item to be removed
+        this.itemsBought.splice(this.itemIndex, 1); //remove the item
+        this.itemsBoughtQuantity.splice(this.itemIndex, 1);
+      }
+      console.log(this.itemsBought);
+      console.log(this.itemsBoughtQuantity);
     }
   }
   onSubmitPurchase() {
+    this.newPurchase = new purchases();
+
+    this.newPurchase.id = 4;
+    this.newPurchase.type = "Store";
+    this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    this.newPurchase.items = this.itemsBought;
+    this.newPurchase.quantity = this.itemsBoughtQuantity;
+    this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
+    this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
+    this.newPurchase.price = this.totalPrice;
+
+    this.serviceService.addPurchase(this.newPurchase);
+    this.purchaseForm.reset;
+
     console.log(this.availableStock);
-    for (let i = 0; i < this.availableStock.length; i ++) { //clear the cart
+    for (let i = 0; i < this.availableStock.length; i++) { //clear the cart
       this.availableStock[i].cart = 0;
     }
     this.totalPrice = 0;
+
+    console.log(this.serviceService.getPurchases());
+    console.log(this.newPurchase);
   }
   //send mail
-  onSubmit() {
+  onSubmitMail() {
+    this.newMail = new mail();
 
+    this.newMail.id = 4;
+    this.newMail.type = "Mail";
+    this.newMail.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    this.newMail.receiverName = this.sendMailForm.value.receiverNameMail;
+    this.newMail.receiverAddress = this.sendMailForm.value.receiverAddressMail;
+    this.newMail.senderName = this.sendMailForm.value.senderNameMail;
+    this.newMail.senderAddress = this.sendMailForm.value.senderAddressMail;
+    this.newMail.price = 5;
+
+    this.serviceService.addMail(this.newMail);
+    this.sendMailForm.reset;
+
+    console.log(this.serviceService.getMail());
+    console.log(this.newMail);
   }
   uploadMail() {
     this.physicalMail = false;

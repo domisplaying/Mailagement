@@ -9,29 +9,29 @@
         <p class="text">Online Store</p>
     </div>
     <div class="container-fluid" *ngIf="physicalMail">
-        <form [formGroup]="sendMailForm">
+        <form [formGroup]="sendMailForm" (ngSubmit)="onSubmitMail()">
             <div class="title">Send Mail</div>
             <div class="content">
                 <div class="user-details">
                     <div class="input-box">
                         <p class="title">Your details</p>
                         <span class="details">Sender's name</span>
-                        <input type="text" formControlName="senderName" id="senderName" placeholder="Your name">
+                        <input type="text" formControlName="senderNameMail" id="senderNameMail" placeholder="Your name">
                     </div>
                     <div class="input-box">
                         <p class="title">Receiver's details</p>
                         <span class="details">Receiver's name</span>
-                        <input type="password" formControlName="receiverName" id="receiverName"
+                        <input type="text" formControlName="receiverNameMail" id="receiverNameMail"
                             placeholder="Name of the receiver of the mail">
                     </div>
                     <div class="input-box">
                         <span class="details">Sender's address</span>
-                        <input type="text" formControlName="senderAddress" id="senderAddress"
+                        <input type="text" formControlName="senderAddressMail" id="senderAddressMail"
                             placeholder="Your address">
                     </div>
                     <div class="input-box">
                         <span class="details">Receiver's address</span>
-                        <input type="email" formControlName="receiverAddress" id="receiverAddress"
+                        <input type="text" formControlName="receiverAddressMail" id="receiverAddressMail"
                             placeholder="Address of the receiver of the mail">
                     </div>
                 </div>
@@ -50,16 +50,31 @@
             <img class="img-fluid buttonImage" src="assets/up_arrow.png" (click)="upQuantity(item)">
             <img class="img-fluid buttonImage" src="assets/down_arrow.png" (click)="downQuantity(item)">
         </div>
-        <div class="title">Payment</div>
-        <p class="text">Delivery service: $5.00</p>
-        <div *ngFor="let item of availableStock">
-            <p *ngIf="item.cart > 0" class="text">{{ item.name }}: {{ item.cart }} X {{ item.price | currency: "USD"}} =
-                {{
-                item.cart * item.price |
-                currency:"USD"}}</p>
-        </div>
-        <p class="text">Total cost: {{ totalPrice + 5 | currency:"USD"}}</p>
-        <button *ngIf="totalPrice > 0" class="mybutton" type="button" (click)="open(purchaseConfirmation)">Make
+        <form [formGroup]="purchaseForm" (ngSubmit)="onSubmitPurchase()">
+            <div class="user-details">
+                <div class="input-box">
+                    <p class="title">Your details</p>
+                    <span class="details">Sender's name</span>
+                    <input type="text" formControlName="receiverName" id="receiverName" placeholder="Your name">
+                    <span class="details">Sender's address</span>
+                    <input type="text" formControlName="receiverAddress" id="receiverAddress" placeholder="Your address">
+                </div>
+                <div class="input-box">
+                    <div class="title">Payment</div>
+                    <p class="text">Delivery service: $5.00</p>
+                    <div *ngFor="let item of availableStock">
+                        <p *ngIf="item.cart > 0" class="text">{{ item.name }}: {{ item.cart }} X {{ item.price |
+                            currency:
+                            "USD"}} =
+                            {{
+                            item.cart * item.price |
+                            currency:"USD"}}</p>
+                    </div>
+                    <p class="text">Total cost: {{ totalPrice + 5 | currency:"USD"}}</p>
+                </div>
+            </div>
+        </form>
+        <button *ngIf="totalPrice > 0" class="mybutton" type="submit" (click)="open(purchaseConfirmation)">Make
             purchase!</button>
     </div>
 </div>
