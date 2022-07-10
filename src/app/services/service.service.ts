@@ -6,6 +6,8 @@ import { purchases } from '../models/purchases';
   providedIn: 'root'
 })
 export class ServiceService {
+  userMailInfo: mail[] = [];
+  userPurchaseInfo: purchases[] = [];
 
   private listOfMail: mail[] = [
     {
@@ -62,6 +64,14 @@ export class ServiceService {
   getMail(): mail[] {
     return this.listOfMail;
   }
+  getUserMail(id: number): mail[] {
+    for (let i = 0; i < this.listOfMail.length; i++) {
+      if (this.listOfMail[i].userId == id) {
+        this.userMailInfo.push(this.listOfMail[i]);
+      }
+    }
+    return this.userMailInfo;
+  } 
   addMail(item: mail): void {
     this.listOfMail.push(item);
   }

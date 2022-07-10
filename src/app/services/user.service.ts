@@ -34,6 +34,16 @@ export class UserService {
   getUsers(): myUser[] {
     return this.listOfUsers;
   }
+  getUserId(username: string, password: string): any {
+    for (let i = 0; i < this.listOfUsers.length; i++) {
+      if (this.listOfUsers[i].username == username && this.listOfUsers[i].password == password) {
+        return this.listOfUsers[i].id;
+      }
+      else {
+        return null;
+      }
+    }
+  }
 
   addUser(item: myUser): void {
     this.listOfUsers.push(item);

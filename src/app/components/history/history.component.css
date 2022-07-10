@@ -1,0 +1,39 @@
+.container-fluid {
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container-fluid .info-details {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    margin: 20px 0 12px 0;
+}
+.info-details .info-box{
+    margin-bottom: 25px;
+    width: calc(100% / 2 - 20px);
+}
+.info {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+.info-item {
+    height: 700px; /*auto */
+    width: 500px;
+    border: 2px solid;
+    background-color: white;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    font-size: 25px;
+}

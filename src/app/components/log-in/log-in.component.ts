@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { UserService } from 'src/app/services/user.service';
+import { myUser } from 'src/app/models/myUser';
 
 @Component({
   selector: 'app-log-in',
@@ -9,8 +11,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class LogInComponent implements OnInit {
   loginForm!: FormGroup;
+  userId!: any;
 
-  constructor(private fb: FormBuilder, private modalService: NgbModal) { }
+  constructor(private fb: FormBuilder, private modalService: NgbModal, private userService: UserService) { }
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
@@ -24,7 +27,9 @@ export class LogInComponent implements OnInit {
   }
 
   onSubmit() {
+    this.userId = this.userService.getUserId(this.loginForm.value.username, this.loginForm.value.password)
     this.loginForm.reset();
+    sessionStorage.setItem("LoggedInUser", this.userId);
     console.log("Logged in");
   }
 
