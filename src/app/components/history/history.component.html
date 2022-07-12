@@ -2,15 +2,28 @@
     <div class="title">History</div>
     <div class="info-details">
         <div class="info-box">
-            <div class="container-fluid info">
+            <div class="container-fluid info" *ngFor="let item of userMailInfo">
                 <div class="info-item">
-                    <p>{{ userMailInfo[0].senderAddress }}</p>
+                    <p>Type: {{ item.type }}</p>
+                    <p>Date: {{ item.date }}</p>
+                    <p>Sent to: {{ item.receiverName }}</p>
+                    <p>Address: {{ item.receiverAddress }}</p>
+                    <p>From: {{ item.senderName }}</p>
+                    <p>Address: {{ item.senderAddress }}</p>
                 </div>
             </div>
         </div>
         <div class="info-box">
-            <div class="container-fluid info">
-                <div class="info-item"></div>
+            <div class="container-fluid info" *ngFor="let item of userPurchaseInfo">
+                <div class="info-item">
+                    <p>Type: {{ item.type }}</p>
+                    <p>Date: {{ item.date }}</p>
+                    <div *ngFor="let number in item.items">
+                        <p>Items: {{ number }}{{ number }}</p>
+                    </div>
+                    <p>Sent to: {{ item.receiverName }}</p>
+                    <p>Address: {{ item.receiverAddress }}</p>
+                </div>
             </div>
         </div>
     </div>

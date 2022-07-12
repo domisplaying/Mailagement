@@ -78,6 +78,14 @@ export class ServiceService {
   getPurchases(): purchases[] {
     return this.listOfPurchases;
   }
+  getUserPurchases(id: number): purchases[] {
+    for (let i = 0; i < this.listOfPurchases.length; i++) {
+      if (this.listOfPurchases[i].userId == id) {
+        this.userPurchaseInfo.push(this.listOfPurchases[i]);
+      }
+    }
+    return this.userPurchaseInfo;
+  } 
   addPurchase(item: purchases): void {
     this.listOfPurchases.push(item);
   }

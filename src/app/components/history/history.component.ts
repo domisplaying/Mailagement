@@ -18,6 +18,7 @@ export class HistoryComponent implements OnInit {
   ngOnInit(): void {
     this.currentUserId = parseInt(sessionStorage.getItem("LoggedInUser")!);
     this.userMailInfo = this.serviceService.getUserMail(this.currentUserId);
+    this.userPurchaseInfo = this.serviceService.getUserPurchases(this.currentUserId);
   }
 
 }
