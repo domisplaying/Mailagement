@@ -14,7 +14,6 @@
 }
 .container-fluid .info-details {
     display: flex;
-    align-items: center; 
     justify-content: center;
     margin: 20px 0 12px 0;
 }

@@ -18,8 +18,11 @@
                 <div class="info-item">
                     <p>Type: {{ item.type }}</p>
                     <p>Date: {{ item.date }}</p>
-                    <div *ngFor="let number in item.items">
-                        <p>Items: {{ number }}{{ number }}</p>
+                    <div *ngFor="let number of item.items; index as i">
+                        <p>Item {{ i + 1 }}: {{ number }}</p>
+                    </div>
+                    <div *ngFor="let number of item.quantity; index as i">
+                        <p>Quantity of item {{ i + 1 }}: {{ number }}</p>
                     </div>
                     <p>Sent to: {{ item.receiverName }}</p>
                     <p>Address: {{ item.receiverAddress }}</p>
