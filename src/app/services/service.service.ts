@@ -40,8 +40,7 @@ export class ServiceService {
       userId: 1,
       type: "Purchase",
       date: "25/06/2022",
-      items: ["Envelop", "Stamp"],
-      quantity: [2, 4],
+      items: {"Envelop": 2, "Stamp": 4},
       receiverName: "Dominic",
       receiverAddress: "Blk 244 Woodlands Avenue 3",
       price: 9
@@ -51,8 +50,7 @@ export class ServiceService {
       userId: 1,
       type: "Purchase",
       date: "02/07/2022",
-      items: ["Envelop", "Stamp"],
-      quantity: [1, 10],
+      items: {"Envelop": 1, "Stamp": 10},
       receiverName: "Dominic",
       receiverAddress: "Blk 244 Woodlands Avenue 3",
       price: 11

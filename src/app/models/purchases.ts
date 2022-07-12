@@ -3,8 +3,7 @@ export class purchases {
     userId!: number;
     type!: string;
     date!: any;
-    items!: Array<string>;
-    quantity!: Array<number>;
+    items!: object;
     receiverName!: string;
     receiverAddress!: string;
     price!: number;
