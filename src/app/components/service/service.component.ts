@@ -46,7 +46,8 @@ export class ServiceComponent implements OnInit {
       userId: 3,
       type: "",
       date: "",
-      items: {},
+      items: [],
+      quantity: [],
       receiverName: "",
       receiverAddress: "",
       price: 0
@@ -87,18 +88,14 @@ export class ServiceComponent implements OnInit {
     }
   }
   onSubmitPurchase() {
-    console.log(this.serviceService.getPurchases());
     this.newPurchase = new purchases();
 
     this.newPurchase.id = 4;
     this.newPurchase.type = "Store";
     this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
     + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
-
-    for (let i = 0; this.itemsBought.length; i++) {
-      this.newPurchase.items["testing"] = this.itemsBoughtQuantity[i];
-    }
-
+    this.newPurchase.items = this.itemsBought;
+    this.newPurchase.quantity = this.itemsBoughtQuantity;
     this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
     this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
     this.newPurchase.price = this.totalPrice;
@@ -112,7 +109,7 @@ export class ServiceComponent implements OnInit {
     }
     this.totalPrice = 0;
 
-    //console.log(this.serviceService.getPurchases());
+    console.log(this.serviceService.getPurchases());
     console.log(this.newPurchase);
   }
   //send mail

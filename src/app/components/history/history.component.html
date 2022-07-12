@@ -19,7 +19,7 @@
                     <p>Type: {{ item.type }}</p>
                     <p>Date: {{ item.date }}</p>
                     <div *ngFor="let number in item.items">
-                        <p>Items: {{ number }}</p>
+                        <p>Items: {{ number }}{{ number }}</p>
                     </div>
                     <p>Sent to: {{ item.receiverName }}</p>
                     <p>Address: {{ item.receiverAddress }}</p>
