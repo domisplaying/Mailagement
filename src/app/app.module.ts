@@ -13,10 +13,11 @@ import { LogInComponent } from './components/log-in/log-in.component';
 import { HistoryComponent } from './components/history/history.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { UsersComponent } from './components/users/users.component';
-import { FeedbackComponent } from './components/feedback/feedback.component';
+import { ServiceComponent } from './components/service/service.component';
 
 import { UserService } from './services/user.service';
-import { ServiceComponent } from './components/service/service.component';
+import { ServiceService } from './services/service.service';
+import { StockService } from './services/stock.service';
 
 @NgModule({
   declarations: [
@@ -26,8 +27,7 @@ import { ServiceComponent } from './components/service/service.component';
     HistoryComponent,
     NavbarComponent,
     UsersComponent,
-    FeedbackComponent,
-    ServiceComponent
+    ServiceComponent,
   ],
   imports: [
     BrowserModule,
@@ -38,7 +38,7 @@ import { ServiceComponent } from './components/service/service.component';
     MatToolbarModule,
     MatButtonModule
   ],
-  providers: [UserService],
+  providers: [UserService, StockService, ServiceService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

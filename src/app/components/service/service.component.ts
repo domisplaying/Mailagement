@@ -31,8 +31,8 @@ export class ServiceComponent implements OnInit {
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
     this.sendMailForm = this.fb.group({
-      id: 4,
-      userId: 3,
+      id: 0,
+      userId: 0,
       type: "",
       date: "",
       senderNameMail: "",
@@ -43,7 +43,7 @@ export class ServiceComponent implements OnInit {
     })
     this.purchaseForm = this.fb.group({
       id: 0,
-      userId: 3,
+      userId: 0,
       type: "",
       date: "",
       items: [],
@@ -101,7 +101,7 @@ export class ServiceComponent implements OnInit {
     this.newPurchase.price = this.totalPrice;
 
     this.serviceService.addPurchase(this.newPurchase);
-    this.purchaseForm.reset;
+    this.purchaseForm.reset();
 
     console.log(this.availableStock);
     for (let i = 0; i < this.availableStock.length; i++) { //clear the cart
@@ -127,7 +127,7 @@ export class ServiceComponent implements OnInit {
     this.newMail.price = 5;
 
     this.serviceService.addMail(this.newMail);
-    this.sendMailForm.reset;
+    this.sendMailForm.reset();
 
     console.log(this.serviceService.getMail());
     console.log(this.newMail);
