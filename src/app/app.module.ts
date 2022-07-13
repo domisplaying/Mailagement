@@ -14,6 +14,7 @@ import { HistoryComponent } from './components/history/history.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { UsersComponent } from './components/users/users.component';
 import { ServiceComponent } from './components/service/service.component';
+import { UpdatesComponent } from './components/updates/updates.component';
 
 import { UserService } from './services/user.service';
 import { ServiceService } from './services/service.service';
@@ -28,6 +29,7 @@ import { StockService } from './services/stock.service';
     NavbarComponent,
     UsersComponent,
     ServiceComponent,
+    UpdatesComponent,
   ],
   imports: [
     BrowserModule,

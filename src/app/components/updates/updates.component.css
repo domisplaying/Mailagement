@@ -1,0 +1,43 @@
+.update {
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container-fluid .text {
+    font-size: 25px;
+    margin-bottom: 25px;
+    margin-top: 20px;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mybutton {
+    height: 50px;
+    width: 20%;
+    margin-top: 25px;
+    margin-left: 40%;
+    margin-right: 40%;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.container-fluid .update-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px 0 12px 0;
+}
+.update-details .input-box{
+    margin-bottom: 25px;
+    width: calc(100% / 2 - 20px);
+}
