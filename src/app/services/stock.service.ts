@@ -30,4 +30,7 @@ export class StockService {
   getStock(): inStock[] {
     return this.stockList;
   }
+  addStock(item: inStock): void {
+    this.stockList.push(item);
+  } 
 }

@@ -105,8 +105,9 @@ export class ServiceComponent implements OnInit {
 
     console.log(this.availableStock);
     for (let i = 0; i < this.availableStock.length; i++) { //clear the cart
-      this.availableStock[i].cart = 0;
+      this.availableStock[i].cart = 0
     }
+
     this.totalPrice = 0;
 
     console.log(this.serviceService.getPurchases());

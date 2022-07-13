@@ -4,6 +4,11 @@
         <div class="update-details">
             <div class="input-box">
                 <div class="title">Online store</div>
+                <div class="container-fluid itemBox" *ngFor="let item of availableStock; index as i">
+                    <p class="itemText">Item number: {{ i+1 }}</p>
+                    <p class="itemText">Name: <input type="text" [defaultValue]="item.name" id="updateItemName"></p>
+                    <p class="itemText">Price: <input type="text" [defaultValue]="item.price" id="updateItemPrice"></p>
+                </div>
             </div>
             <div class="input-box">
                 <div class="title">Send mail</div>

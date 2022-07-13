@@ -41,3 +41,21 @@
     margin-bottom: 25px;
     width: calc(100% / 2 - 20px);
 }
+.itemBox {
+    height: 160px;
+    width: 500px;
+    border: 2px solid;
+    margin-bottom: 60px;
+    border-radius: 20px;
+    background-color: white;
+    font-size: 25px
+}
+.itemText {
+    margin-top: 10px;
+}
+.itemImage {
+    height: 60px;
+    width: 120px;
+    float: left;
+    margin-right: 8px;
+}
