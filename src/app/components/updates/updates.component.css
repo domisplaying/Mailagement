@@ -21,7 +21,7 @@
     align-items: center;
     justify-content: center;
 }
-.mybutton {
+.myButton {
     height: 50px;
     width: 20%;
     margin-top: 25px;
@@ -42,7 +42,7 @@
     width: calc(100% / 2 - 20px);
 }
 .itemBox {
-    height: 160px;
+    height: 320px;
     width: 500px;
     border: 2px solid;
     margin-bottom: 60px;

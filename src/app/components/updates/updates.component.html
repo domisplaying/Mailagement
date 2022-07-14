@@ -8,6 +8,20 @@
                     <p class="itemText">Item number: {{ i+1 }}</p>
                     <p class="itemText">Name: <input type="text" [defaultValue]="item.name" id="updateItemName"></p>
                     <p class="itemText">Price: <input type="text" [defaultValue]="item.price" id="updateItemPrice"></p>
+                    <p class="itemText">In stock: <input type="number" [defaultValue]="item.quantity"
+                            id="updateItemQuantity"></p>
+                    <p class="itemText">Image: <input type="text" [defaultValue]="item.image" id="updateItemImage"></p>
+                </div>
+                <div class="container-fluid itemBox">
+                    <div class="title">New item</div>
+                    <form [formGroup]="addStockForm" (ngSubmit)="onSubmit()">
+                        <p class="itemText">Name: <input type="text" formControlName="name" id="addItemName"></p>
+                        <p class="itemText">Price: <input type="text" formControlName="price" id="addItemPrice"></p>
+                        <p class="itemText">In stock: <input type="number" formControlName="quantity"
+                                id="addItemQuantity"></p>
+                        <p class="itemText">Image: <input type="text" formControlName="image" id="addItemImage"></p>
+                        <button class="myButton" type="submit">Add</button>
+                    </form>
                 </div>
             </div>
             <div class="input-box">
