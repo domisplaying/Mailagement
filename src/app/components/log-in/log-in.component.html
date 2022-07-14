@@ -1,38 +1,37 @@
 <div class="container-fluid loginForm">
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit(); open(login)" >
-        <div class="title">Login</div>
-        <div class="content">
-            <div class="user-details">
-              <span class="details">Username:</span>
-              <div class="input-box">
-                  <input type="text" formControlName="username" id="username" placeholder="Enter your username">
-              </div>
-              <span class="details">Password:</span>
-              <div class="input-box">
-                  <input type="password" formControlName="password" id="password" placeholder="Enter your password">
-              </div>
-            </div>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit(); open(login)">
+    <div class="title">Login</div>
+    <div class="content">
+      <div class="user-details">
+        <span class="details">Username:</span>
+        <div class="input-box">
+          <input type="text" formControlName="username" id="username" placeholder="Enter your username">
         </div>
-        <button class="mybutton" type="submit">Enter</button>
-    </form>
+        <span class="details">Password:</span>
+        <div class="input-box">
+          <input type="password" formControlName="password" id="password" placeholder="Enter your password">
+        </div>
+      </div>
+    </div>
+    <button class="myButton" type="submit">Enter</button>
+  </form>
 </div>
 
 <ng-template #login let-modal>
-    <div class="modal-header">
-        <button type="button" class="close" aria-label="Close"
-          (click)="modal.dismiss('Cross click')">
-          <span aria-hidden="true">&times;</span>
-        </button>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>Login successful</p>
       </div>
-      <div class="modal-body">
-        <div class="row">
-          <div class="col-sm-6 col-sm-offset-3">
-            <p>Login successful</p>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.close('Save click');">Close</button>
-      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.close('Save click');">Close</button>
+  </div>
 </ng-template>

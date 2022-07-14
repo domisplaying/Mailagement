@@ -38,7 +38,7 @@
             </div>
             <p class="title">Payment</p>
             <p class="text">Delivery service: $5.00</p>
-            <button class="mybutton" type="submit">Submit</button>
+            <button class="myButton" type="submit">Submit</button>
         </form>
     </div>
     <div class="container-fluid onlineStoreForm" *ngIf="!physicalMail">
@@ -57,7 +57,8 @@
                     <span class="details">Sender's name</span>
                     <input type="text" formControlName="receiverName" id="receiverName" placeholder="Your name">
                     <span class="details">Sender's address</span>
-                    <input type="text" formControlName="receiverAddress" id="receiverAddress" placeholder="Your address">
+                    <input type="text" formControlName="receiverAddress" id="receiverAddress"
+                        placeholder="Your address">
                 </div>
                 <div class="input-box">
                     <div class="title">Payment</div>
@@ -74,7 +75,7 @@
                 </div>
             </div>
         </form>
-        <button *ngIf="totalPrice > 0" class="mybutton" type="submit">Make
+        <button *ngIf="totalPrice > 0" class="myButton" type="submit">Make
             purchase!</button>
     </div>
 </div>

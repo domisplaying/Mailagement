@@ -1,54 +1,53 @@
 <div class="container-fluid signUpForm">
-    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit(); open(registration)" >
-        <div class="title">Signup</div>
-        <div class="content">
-            <div class="user-details">
-                <div class="input-box">
-                    <span class="details">Username</span>
-                    <input type="text" formControlName="username" id="username" placeholder="Enter your username">
-                </div>
-                <div class="input-box">
-                    <span class="details">First Name</span>
-                    <input type="text" formControlName="firstName" id="firstName" placeholder="Enter your first name">
-                </div>
-                <div class="input-box">
-                    <span class="details">Address</span>
-                    <input type="text" formControlName="address" id="address" placeholder="Enter your address">
-                </div>
-                <div class="input-box">
-                    <span class="details">Last Name</span>
-                    <input type="text" formControlName="lastName" id="lastName" placeholder="Enter your last name">
-                </div>
-                <div class="input-box">
-                    <span class="details">Password</span>
-                    <input type="password" formControlName="password" id="password" placeholder="Enter your password">
-                </div>
-                <div class="input-box">
-                    <span class="details">Email</span>
-                    <input type="email" formControlName="email" id="email" placeholder="Enter your email">
-                </div>
-            </div>
+  <form [formGroup]="signUpForm" (ngSubmit)="onSubmit(); open(registration)">
+    <div class="title">Signup</div>
+    <div class="content">
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Username</span>
+          <input type="text" formControlName="username" id="username" placeholder="Enter your username">
         </div>
-        <button class="mybutton" type="submit">Register</button>
-    </form>
+        <div class="input-box">
+          <span class="details">First Name</span>
+          <input type="text" formControlName="firstName" id="firstName" placeholder="Enter your first name">
+        </div>
+        <div class="input-box">
+          <span class="details">Address</span>
+          <input type="text" formControlName="address" id="address" placeholder="Enter your address">
+        </div>
+        <div class="input-box">
+          <span class="details">Last Name</span>
+          <input type="text" formControlName="lastName" id="lastName" placeholder="Enter your last name">
+        </div>
+        <div class="input-box">
+          <span class="details">Password</span>
+          <input type="password" formControlName="password" id="password" placeholder="Enter your password">
+        </div>
+        <div class="input-box">
+          <span class="details">Email</span>
+          <input type="email" formControlName="email" id="email" placeholder="Enter your email">
+        </div>
+      </div>
+    </div>
+    <button class="myButton" type="submit">Register</button>
+  </form>
 </div>
 
 <ng-template #registration let-modal>
-    <div class="modal-header">
-        <button type="button" class="close" aria-label="Close"
-          (click)="modal.dismiss('Cross click')">
-          <span aria-hidden="true">&times;</span>
-        </button>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>Registration successful</p>
       </div>
-      <div class="modal-body">
-        <div class="row">
-          <div class="col-sm-6 col-sm-offset-3">
-            <p>Registration successful</p>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.close('Save click'); ">Close</button>
-      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.close('Save click'); ">Close</button>
+  </div>
 </ng-template>
