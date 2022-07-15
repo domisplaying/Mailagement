@@ -7,6 +7,7 @@ import { UsersComponent } from './components/users/users.component';
 import { ServiceComponent } from './components/service/service.component';
 import { UpdatesComponent } from './components/updates/updates.component';
 import { EditComponent } from './components/edit/edit.component';
+import { ProfileComponent } from './components/profile/profile.component';
 
 const routes: Routes = [
   {path: '', component: LogInComponent},
@@ -16,7 +17,8 @@ const routes: Routes = [
   {path: 'service', component: ServiceComponent},
   {path: 'users', component: UsersComponent},
   {path: 'updates', component: UpdatesComponent},
-  {path: 'edit/:id', component: EditComponent}
+  {path: 'edit/:id', component: EditComponent},
+  {path: 'profile', component: ProfileComponent}
 ];
 
 @NgModule({

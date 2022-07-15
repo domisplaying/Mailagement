@@ -12,6 +12,12 @@
   
     <div class="spacing"></div>
     
-    <a mat-button class="nav-link" routerLink="/login" routerLinkActive="activate">Login</a>
-    <a mat-button class="nav-link" routerLink="/signup" routerLinkActive="activate">Sign Up</a>
+    <div *ngIf="!loggedIn">
+      <a mat-button class="nav-link" routerLink="/login" routerLinkActive="activate">Login</a>
+      <a mat-button class="nav-link" routerLink="/signup" routerLinkActive="activate">Sign Up</a>
+    </div>
+    <div *ngIf="loggedIn">
+      <a mat-button class="nav-link" routerLink="/profile" routerLinkActive="activate">Profile</a>
+    </div>
+    
   </mat-toolbar>

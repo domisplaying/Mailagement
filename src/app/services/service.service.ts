@@ -65,6 +65,7 @@ export class ServiceService {
     return this.listOfMail;
   }
   getUserMail(id: number): mail[] {
+    this.userMailInfo = []; //empty the array
     for (let i = 0; i < this.listOfMail.length; i++) {
       if (this.listOfMail[i].userId == id) {
         this.userMailInfo.push(this.listOfMail[i]);
@@ -79,6 +80,7 @@ export class ServiceService {
     return this.listOfPurchases;
   }
   getUserPurchases(id: number): purchases[] {
+    this.userPurchaseInfo = []; //empty the array
     for (let i = 0; i < this.listOfPurchases.length; i++) {
       if (this.listOfPurchases[i].userId == id) {
         this.userPurchaseInfo.push(this.listOfPurchases[i]);
