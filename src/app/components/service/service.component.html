@@ -45,7 +45,7 @@
         <div class="title">Online Store</div>
         <div class="container-fluid itemBox" *ngFor="let item of availableStock">
             <img class="img-fluid itemImage" src="{{ item.image }}">
-            <p>{{ item.name }}{{ item.price | currency: "USD"}}</p>
+            <p>{{ item.name }}: {{ item.price | currency: "USD"}}</p>
             <p class="itemQuantity">{{ item.cart }}</p>
             <img class="img-fluid buttonImage" src="assets/up_arrow.png" (click)="upQuantity(item)">
             <img class="img-fluid buttonImage" src="assets/down_arrow.png" (click)="downQuantity(item)">
@@ -74,9 +74,9 @@
                     <p class="text">Total cost: {{ totalPrice + 5 | currency:"USD"}}</p>
                 </div>
             </div>
+            <button *ngIf="totalPrice > 0" class="myButton" type="submit">Make
+                purchase!</button>
         </form>
-        <button *ngIf="totalPrice > 0" class="myButton" type="submit">Make
-            purchase!</button>
     </div>
 </div>
 

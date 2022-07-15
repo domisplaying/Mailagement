@@ -91,6 +91,7 @@ export class ServiceComponent implements OnInit {
     this.newPurchase = new purchases();
 
     this.newPurchase.id = 4;
+    this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
     this.newPurchase.type = "Store";
     this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
     + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
@@ -117,7 +118,8 @@ export class ServiceComponent implements OnInit {
   onSubmitMail() {
     this.newMail = new mail();
 
-    this.newMail.id = 4;
+    this.newMail.id = 3;
+    this.newMail.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
     this.newMail.type = "Mail";
     this.newMail.date = String(this.today.getDate()).padStart(2, '0') + "/" 
     + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();

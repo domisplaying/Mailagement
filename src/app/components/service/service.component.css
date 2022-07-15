@@ -113,4 +113,5 @@
 .buttonImage {
     height: 40px;
     margin: 5px;
+    float: right;
 }
