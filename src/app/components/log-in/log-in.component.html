@@ -19,7 +19,8 @@
 
 <ng-template #login let-modal>
   <div class="modal-header">
-    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+    <button type="button" class="close" aria-label="Close" routerLink="/service" routerLinkActive="activate"
+      (click)="modal.dismiss('Cross click'); reloadPage()">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
@@ -31,7 +32,7 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
-      (click)="modal.close('Save click');">Close</button>
+    <button type="button" class="btn btn-outline-dark" routerLink="/service" routerLinkActive="activate"
+      (click)="modal.close('Save click'); reloadPage()">Close</button>
   </div>
 </ng-template>

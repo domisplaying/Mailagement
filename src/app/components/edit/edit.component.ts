@@ -28,11 +28,9 @@ export class EditComponent implements OnInit {
     this.oldStock = this.stockService.getStockItem(this.id);
     console.log(this.oldStock);
     this.updateStockForm = this.fb.group({
-      id: this.oldStock.id,
       name: this.oldStock.name,
       price: this.oldStock.price,
       quantity: this.oldStock.quantity,
-      cart: this.oldStock.cart,
       image: this.oldStock.image
     })
   }
@@ -47,7 +45,7 @@ export class EditComponent implements OnInit {
     this.newStock.cart - this.oldStock.cart;
     this.newStock.image = this.updateStockForm.value.image;
 
-    this.stockService.updateStock(this.oldStock.id - 1, this.newStock);
+    this.stockService.updateStock(this.oldStock.id, this.newStock);
     console.log(this.newStock);
     console.log(this.stockService.getStock());
   }

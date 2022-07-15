@@ -31,5 +31,8 @@ export class LogInComponent implements OnInit {
     sessionStorage.setItem("LoggedInUser", this.userId);
     console.log("Logged in");
   }
+  reloadPage() {
+    location.reload(); //to change the navbar status
+  }
 
 }

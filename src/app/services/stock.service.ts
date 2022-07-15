@@ -5,8 +5,7 @@ import { inStock } from '../models/inStock';
   providedIn: 'root'
 })
 export class StockService {
-  stockItem!: inStock;
-  deleteIndex!: number;
+  changeIndex!: number;
 
   private stockList: inStock[] = [
     {
@@ -33,7 +32,7 @@ export class StockService {
     return this.stockList;
   }
   getStockItem(stockId: number): any {
-    for (let i = 0; i < this.stockList.length + 1; i++) {
+    for (let i = 0; i < this.stockList.length; i++) {
       if (this.stockList[i].id == stockId) {
         return this.stockList[i];
       }
@@ -43,10 +42,11 @@ export class StockService {
     this.stockList.push(item);
   } 
   updateStock(id: number, item: inStock): void {
-    this.stockList[id] = item;
+    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+    this.stockList[this.changeIndex] = item;
   }
   deleteStock(id: number) {
-    this.deleteIndex = this.stockList.map(object => object.id).indexOf(id);
-    this.stockList.splice(this.deleteIndex);
+    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+    this.stockList.splice(this.changeIndex);
   }
 }

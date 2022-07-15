@@ -5,6 +5,7 @@ import { myUser } from '../models/myUser';
   providedIn: 'root'
 })
 export class UserService {
+  changeIndex!: number;
 
   private listOfUsers: myUser[] = [
     {
@@ -41,8 +42,22 @@ export class UserService {
       }
     }
   }
-
+  getSpecificUser(userId: number): any {
+    for (let i = 0; i < this.listOfUsers.length; i++) {
+      if (this.listOfUsers[i].id == userId) {
+        return this.listOfUsers[i];
+      }
+    }
+  }
   addUser(item: myUser): void {
     this.listOfUsers.push(item);
+  }
+  updateUser(userId: number, item: myUser): void {
+    this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
+    this.listOfUsers[this.changeIndex] = item;
+  }
+  deleteUser(userId: number) {
+    this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
+    this.listOfUsers.splice(this.changeIndex);
   }
 }

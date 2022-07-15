@@ -18,6 +18,7 @@ export class SignUpComponent implements OnInit {
 
   ngOnInit(): void {
     this.signUpForm = this.fb.group({
+      id: 0,
       username: '',
       address: '',
       password: '',

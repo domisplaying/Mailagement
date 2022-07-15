@@ -1,1 +1,34 @@
-<p>profile works!</p>
+<div class="container-fluid">
+    <form [formGroup]="updateUserForm" (ngSubmit)="onSubmit()">
+        <div class="title">My Profile</div>
+        <div class="content">
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">Username</span>
+                    <input type="text" formControlName="username" id="updateUsername">
+                </div>
+                <div class="input-box">
+                    <span class="details">First Name</span>
+                    <input type="text" formControlName="firstName" id="updateFirstName">
+                </div>
+                <div class="input-box">
+                    <span class="details">Address</span>
+                    <input type="text" formControlName="address" id="updateUsername">
+                </div>
+                <div class="input-box">
+                    <span class="details">Last Name</span>
+                    <input type="text" formControlName="lastName" id="updateLastName">
+                </div>
+                <div class="input-box">
+                    <span class="details">Password</span>
+                    <input type="password" formControlName="password" id="updatePassword">
+                </div>
+                <div class="input-box">
+                    <span class="details">Email</span>
+                    <input type="email" formControlName="email" id="updateEmail">
+                </div>
+            </div>
+        </div>
+        <button class="myButton" type="submit">Update</button>
+    </form>
+</div>
