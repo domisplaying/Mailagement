@@ -6,11 +6,14 @@
                 <div class="title">Online store</div>
                 <div class="container-fluid itemBox" *ngFor="let item of availableStock; index as i">
                     <p class="itemText">Item number: {{ i+1 }}</p>
-                    <p class="itemText">Name: <input type="text" [defaultValue]="item.name" id="updateItemName"></p>
-                    <p class="itemText">Price: <input type="text" [defaultValue]="item.price" id="updateItemPrice"></p>
-                    <p class="itemText">In stock: <input type="number" [defaultValue]="item.quantity"
-                            id="updateItemQuantity"></p>
-                    <p class="itemText">Image: <input type="text" [defaultValue]="item.image" id="updateItemImage"></p>
+                    <p class="itemText">Name: {{ item.name }}</p>
+                    <p class="itemText">Price: {{ item.price }}
+                    </p>
+                    <p class="itemText">In stock: {{ item.quantity }}</p>
+                    <p class="itemText">Image: {{ item.image }}
+                    </p>
+                    <button class="myButton" [routerLink]="['/edit', item.id]">Edit</button>
+                    <router-outlet></router-outlet>
                 </div>
                 <div class="container-fluid itemBox">
                     <div class="title">New item</div>
@@ -30,3 +33,36 @@
         </div>
     </div>
 </div>
+
+<ng-template #update let-modal>
+    <div class="modal-header">
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-6 col-sm-offset-3">
+                <div class="update-details">
+                    <div class="input-box">
+                        <p>{{ chosenStock }}</p>
+                    </div>
+                    <div class="input-box">
+                        <form [formGroup]="addStockForm">
+                            <p class="itemText">New name: <input type="text" formControlName="name" id="newItemName"></p>
+                            <p class="itemText">New price: <input type="text" formControlName="price" id="newItemPrice"></p>
+                            <p class="itemText">New in stock: <input type="number" formControlName="quantity"
+                                    id="newItemQuantity"></p>
+                            <p class="itemText">New image: <input type="text" formControlName="image" id="newItemImage"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="myButton" (click)="onSubmitUpdate()">Edit</button>
+        <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+            (click)="modal.close('Save click');">Close</button>
+    </div>
+</ng-template>

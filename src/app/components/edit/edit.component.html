@@ -1,0 +1,15 @@
+<div class="container-fluid edit">
+    <div class="title">Edit item number {{ oldStock.id }} </div>
+    <div class="container-fluid">
+        <div class="container-fluid itemBox">
+            <form [formGroup]="updateStockForm" (ngSubmit)="onSubmit()">
+                <p class="itemText">Name: <input type="text" formControlName="name" id="editItemName"></p>
+                <p class="itemText">Price: <input type="text" formControlName="price" id="editItemPrice"></p>
+                <p class="itemText">In stock: <input type="number" formControlName="quantity"
+                        id="editItemQuantity"></p>
+                <p class="itemText">Image: <input type="text" formControlName="image" id="editItemImage"></p>
+                <button class="myButton" type="submit">Edit</button>
+            </form>
+        </div>
+    </div>
+</div>

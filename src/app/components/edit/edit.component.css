@@ -1,0 +1,36 @@
+.edit {
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.myButton {
+    height: 50px;
+    width: 20%;
+    margin-top: 25px;
+    margin-left: 40%;
+    margin-right: 40%;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.itemBox {
+    height: 340px;
+    width: 500px;
+    border: 2px solid;
+    margin-bottom: 60px;
+    border-radius: 20px;
+    background-color: white;
+    font-size: 25px
+}
+.itemText {
+    margin-top: 10px;
+}

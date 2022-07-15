@@ -13,6 +13,7 @@ export class UpdatesComponent implements OnInit {
   availableStock!: inStock[];
   addStockForm!: FormGroup;
   newStock!: inStock;
+  chosenStock!: inStock;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService) { }
@@ -23,8 +24,8 @@ export class UpdatesComponent implements OnInit {
       id: 0,
       name: "",
       quantity: 0,
-      price: 0,
-      cart: 0,
+      price: null,
+      cart: null,
       image: ""
     })
   }
@@ -44,5 +45,16 @@ export class UpdatesComponent implements OnInit {
     console.log(this.stockService.getStock());
     console.log(this.newStock);
   }
-
+  onSubmitUpdate() {
+    this.newStock = new inStock();
+  }
+  openEdit(content: any, item: inStock) {
+    this.modalService.open(content);
+    this.chosenStock.id = item.id;
+    this.chosenStock.name = item.name;
+    this.chosenStock.price = item.price;
+    this.chosenStock.quantity = item.quantity;
+    this.chosenStock.image = item.image;
+    this.chosenStock.cart = item.cart;
+  }
 }

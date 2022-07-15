@@ -19,6 +19,7 @@ import { UpdatesComponent } from './components/updates/updates.component';
 import { UserService } from './services/user.service';
 import { ServiceService } from './services/service.service';
 import { StockService } from './services/stock.service';
+import { EditComponent } from './components/edit/edit.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { StockService } from './services/stock.service';
     UsersComponent,
     ServiceComponent,
     UpdatesComponent,
+    EditComponent,
   ],
   imports: [
     BrowserModule,

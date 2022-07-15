@@ -5,6 +5,7 @@ import { inStock } from '../models/inStock';
   providedIn: 'root'
 })
 export class StockService {
+  stockItem!: inStock;
 
   private stockList: inStock[] = [
     {
@@ -30,7 +31,20 @@ export class StockService {
   getStock(): inStock[] {
     return this.stockList;
   }
+  getStockItem(id: number): any {
+    for (let i = 0; i < this.stockList.length; i++) {
+      if (this.stockList[i].id == id) {
+        return this.stockList[i];
+      }
+      else {
+        return null;
+      }
+    }
+  }
   addStock(item: inStock): void {
     this.stockList.push(item);
   } 
+  updateStock(id: number, item: inStock): void {
+    this.stockList[id] = item;
+  }
 }
