@@ -45,16 +45,10 @@ export class UpdatesComponent implements OnInit {
     console.log(this.stockService.getStock());
     console.log(this.newStock);
   }
-  onSubmitUpdate() {
-    this.newStock = new inStock();
-  }
-  openEdit(content: any, item: inStock) {
+  open(content: any) {
     this.modalService.open(content);
-    this.chosenStock.id = item.id;
-    this.chosenStock.name = item.name;
-    this.chosenStock.price = item.price;
-    this.chosenStock.quantity = item.quantity;
-    this.chosenStock.image = item.image;
-    this.chosenStock.cart = item.cart;
+  }
+  removeStock(id: number): void {
+    this.stockService.deleteStock(id);
   }
 }

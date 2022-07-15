@@ -31,6 +31,25 @@
     color: white;
     border: transparent;
 }
+.editButton {
+    height: 50px;
+    width: 20%;
+    margin-top: 25px;
+    margin-left: 20%;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.deleteButton {
+    height: 50px;
+    width: 20%;
+    float: right;
+    margin-top: 25px;
+    margin-right: 20%;
+    background-color: #830E0D;
+    color: white;
+    border: transparent;
+}
 .container-fluid .update-details {
     display: flex;
     flex-wrap: wrap;
@@ -42,7 +61,7 @@
     width: calc(100% / 2 - 20px);
 }
 .itemBox {
-    height: 400px;
+    height: 420px;
     width: 500px;
     border: 2px solid;
     margin-bottom: 60px;

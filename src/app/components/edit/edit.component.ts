@@ -51,5 +51,8 @@ export class EditComponent implements OnInit {
     console.log(this.newStock);
     console.log(this.stockService.getStock());
   }
+  open(content: any) {
+    this.modalService.open(content);
+  }
 
 }

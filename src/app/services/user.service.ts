@@ -39,9 +39,6 @@ export class UserService {
       if (this.listOfUsers[i].username == username && this.listOfUsers[i].password == password) {
         return this.listOfUsers[i].id;
       }
-      else {
-        return null;
-      }
     }
   }
 
