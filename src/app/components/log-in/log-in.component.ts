@@ -11,6 +11,7 @@ import { UserService } from 'src/app/services/user.service';
 export class LogInComponent implements OnInit {
   loginForm!: FormGroup;
   userId!: any;
+  loggedIn: boolean = false;
 
   constructor(private fb: FormBuilder, private modalService: NgbModal, private userService: UserService) { }
 
@@ -21,15 +22,30 @@ export class LogInComponent implements OnInit {
     })
   }
 
-  open(content: any) {
-    this.modalService.open(content);
+  openLogin(content: any) {
+    if (this.loggedIn == true) {
+      this.modalService.open(content);
+    }
+  }
+
+  openInvalid(content: any) {
+    if (this.loggedIn == false) {
+      this.modalService.open(content);
+    }
   }
 
   onSubmit() {
     this.userId = this.userService.getUserId(this.loginForm.value.username, this.loginForm.value.password)
-    this.loginForm.reset();
-    sessionStorage.setItem("LoggedInUser", this.userId);
-    console.log("Logged in");
+    if (this.userId == undefined) {
+      this.loginForm.reset();
+      console.log("Invalid username or password");
+    }
+    else {
+      this.loginForm.reset();
+      sessionStorage.setItem("LoggedInUser", this.userId);
+      console.log("Logged in");
+      this.loggedIn = true;
+    }
   }
   reloadPage() {
     for (let i = 1; i <= 2; i++) {

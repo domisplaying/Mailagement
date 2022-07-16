@@ -1,5 +1,5 @@
 <div class="container-fluid loginForm">
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit(); open(login)">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit(); openLogin(login); openInvalid(invalid);">
     <div class="title">Login</div>
     <div class="content">
       <div class="user-details">
@@ -34,5 +34,25 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-outline-dark" routerLink="/service" routerLinkActive="activate"
       (click)="modal.close('Save click'); reloadPage()">Close</button>
+  </div>
+</ng-template>
+
+<ng-template #invalid let-modal>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>Invalid username or password</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.close('Save click')">Close</button>
   </div>
 </ng-template>

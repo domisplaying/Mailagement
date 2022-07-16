@@ -20,7 +20,10 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    console.log(this.userId);
+    console.log(this.userService.getUsers());
     this.oldProfile = this.userService.getSpecificUser(this.userId);
+    console.log(this.oldProfile);
     this.updateUserForm = this.fb.group({
       username: this.oldProfile.username,
       address: this.oldProfile.address,

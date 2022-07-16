@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
+import { NumberLiteralType } from 'typescript';
 
 @Component({
   selector: 'app-updates',
@@ -14,12 +15,14 @@ export class UpdatesComponent implements OnInit {
   addStockForm!: FormGroup;
   newStock!: inStock;
   chosenStock!: inStock;
+  latestStockId!: number;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService) { }
 
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
+    this.latestStockId = this.stockService.getLatestStockId();
     this.addStockForm = this.fb.group({
       id: 0,
       name: "",
@@ -32,7 +35,7 @@ export class UpdatesComponent implements OnInit {
   onSubmit() {
     this.newStock = new inStock();
 
-    this.newStock.id = 3;
+    this.newStock.id = this.latestStockId + 1;
     this.newStock.name = this.addStockForm.value.name;
     this.newStock.quantity = this.addStockForm.value.quantity;
     this.newStock.price = this.addStockForm.value.price;

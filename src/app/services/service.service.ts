@@ -16,9 +16,9 @@ export class ServiceService {
       type: "Mail",
       date: "08/07/2022",
       receiverName: "Sariya",
-      receiverAddress: "houseStreet",
+      receiverAddress: "Blk 476 Yishun Avenue 12 #01-002 Singapore 364555",
       senderName: "Dominic",
-      senderAddress: "Blk 244 Woodlands Avenue 3",
+      senderAddress: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
       price: 5
     },
     {
@@ -26,10 +26,32 @@ export class ServiceService {
       userId: 1,
       type: "Mail",
       date: "02/07/2022",
-      receiverName: "Mummy",
-      receiverAddress: "Blk 476 Yishun Avenue 12",
+      receiverName: "King of Hearts",
+      receiverAddress: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
       senderName: "Dominic",
-      senderAddress: "Blk 244 Woodlands Avenue 3",
+      senderAddress: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
+      price: 5
+    },
+    {
+      id: 3,
+      userId: 3,
+      type: "Mail",
+      date: "02/07/2022",
+      receiverName: "Dominic",
+      receiverAddress: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
+      senderName: "King of Hearts",
+      senderAddress: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
+      price: 5
+    },
+    {
+      id: 4,
+      userId: 3,
+      type: "Mail",
+      date: "02/07/2022",
+      receiverName: "Sariya",
+      receiverAddress: "Blk 476 Yishun Avenue 12 #01-002 Singapore 364555",
+      senderName: "King of Hearts",
+      senderAddress: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
       price: 5
     }
   ]
@@ -43,7 +65,7 @@ export class ServiceService {
       items: ["Envelop", "Stamp"],
       quantity: [2, 4],
       receiverName: "Dominic",
-      receiverAddress: "Blk 244 Woodlands Avenue 3",
+      receiverAddress: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
       price: 9
     },
     {
@@ -54,8 +76,30 @@ export class ServiceService {
       items: ["Envelop", "Stamp"],
       quantity: [1, 10],
       receiverName: "Dominic",
-      receiverAddress: "Blk 244 Woodlands Avenue 3",
+      receiverAddress: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
       price: 11
+    },
+    {
+      id: 3,
+      userId: 3,
+      type: "Purchase",
+      date: "05/07/2022",
+      items: ["Envelop", "Stamp"],
+      quantity: [20, 10],
+      receiverName: "Mr King",
+      receiverAddress: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
+      price: 30
+    },
+    {
+      id: 4,
+      userId: 3,
+      type: "Purchase",
+      date: "08/07/2022",
+      items: ["Envelop", "Stamp"],
+      quantity: [2, 10],
+      receiverName: "Mr King",
+      receiverAddress: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
+      price: 12
     }
   ]
 
@@ -72,6 +116,9 @@ export class ServiceService {
       }
     }
     return this.userMailInfo;
+  }
+  getLatestMailId(): number {
+    return this.listOfMail.pop()!.id;
   } 
   addMail(item: mail): void {
     this.listOfMail.push(item);
@@ -87,6 +134,9 @@ export class ServiceService {
       }
     }
     return this.userPurchaseInfo;
+  }
+  getLatestPurchaseId(): number {
+    return this.listOfPurchases.pop()!.id;
   } 
   addPurchase(item: purchases): void {
     this.listOfPurchases.push(item);

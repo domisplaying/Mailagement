@@ -12,7 +12,7 @@ export class UserService {
     {
       id: 1,
       username: "domisplaying",
-      address: "MyHouse",
+      address: "Blk 244 Woodlands Avenue 3 #12-655 Singapore 692545",
       password: "password",
       firstName: "Dominic",
       lastName: "Frias",
@@ -22,12 +22,22 @@ export class UserService {
     {
       id: 2,
       username: "Sariya",
-      address: "houseStreet",
+      address: "Blk 476 Yishun Avenue 12 #01-002 Singapore 364555",
       password: "IAMSARIYA",
       firstName: "Sariya",
       lastName: "Cho",
       email: "sariya@gmail.com",
       roles: "admin"
+    },
+    {
+      id: 3,
+      username: "King of Hearts",
+      address: "Blk 874 Canberra Avenue 15 #08-252 Singapore 782540",
+      password: "IAMKing",
+      firstName: "Bobby",
+      lastName: "Poppot",
+      email: "king@gmail.com",
+      roles: "user"
     }
   ];
 
@@ -49,6 +59,9 @@ export class UserService {
         return this.listOfUsers[i];
       }
     }
+  }
+  getLatestUserId(): number {
+    return this.listOfUsers.pop()!.id; //get the last id in the list of users
   }
   addUser(item: myUser): void {
     this.listOfUsers.push(item);

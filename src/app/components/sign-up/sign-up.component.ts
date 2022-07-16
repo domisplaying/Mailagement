@@ -12,11 +12,17 @@ import { myUser } from 'src/app/models/myUser';
 export class SignUpComponent implements OnInit {
   signUpForm!: FormGroup;
   newUser!: myUser;
+  latestUserId!: number;
 
   constructor(private fb: FormBuilder, private userService: UserService,
     private modalService: NgbModal) { }
 
   ngOnInit(): void {
+    console.log("Does it work")
+    this.latestUserId = this.userService.getLatestUserId();
+    console.log("Does it work")
+    console.log(this.latestUserId);
+
     this.signUpForm = this.fb.group({
       id: 0,
       username: '',
@@ -35,7 +41,7 @@ export class SignUpComponent implements OnInit {
   onSubmit() {
     this.newUser = new myUser();
 
-    this.newUser.id = 3;
+    this.newUser.id = this.latestUserId + 1;
     this.newUser.username = this.signUpForm.value.username;
     this.newUser.address = this.signUpForm.value.address;
     this.newUser.password = this.signUpForm.value.password;

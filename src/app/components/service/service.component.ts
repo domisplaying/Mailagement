@@ -24,11 +24,15 @@ export class ServiceComponent implements OnInit {
   itemsBought: Array<string> = [];
   itemsBoughtQuantity: Array<number> = [];
   itemIndex!: number;
+  latestMailId!: number;
+  latestPurchaseId!: number;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService, private serviceService: ServiceService) { }
 
   ngOnInit(): void {
+    this.latestMailId = this.serviceService.getLatestMailId();
+    this.latestPurchaseId = this.serviceService.getLatestPurchaseId();
     this.availableStock = this.stockService.getStock();
     this.sendMailForm = this.fb.group({
       id: 0,
@@ -90,7 +94,7 @@ export class ServiceComponent implements OnInit {
   onSubmitPurchase() {
     this.newPurchase = new purchases();
 
-    this.newPurchase.id = 4;
+    this.newPurchase.id = this.latestPurchaseId + 1;
     this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
     this.newPurchase.type = "Store";
     this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
@@ -118,7 +122,7 @@ export class ServiceComponent implements OnInit {
   onSubmitMail() {
     this.newMail = new mail();
 
-    this.newMail.id = 3;
+    this.newMail.id = this.latestMailId + 1;
     this.newMail.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
     this.newMail.type = "Mail";
     this.newMail.date = String(this.today.getDate()).padStart(2, '0') + "/" 

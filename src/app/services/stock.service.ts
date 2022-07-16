@@ -38,6 +38,9 @@ export class StockService {
       }
     }
   }
+  getLatestStockId(): number {
+    return this.stockList.pop()!.id;
+  }
   addStock(item: inStock): void {
     this.stockList.push(item);
   } 
