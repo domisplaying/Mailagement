@@ -32,7 +32,9 @@ export class LogInComponent implements OnInit {
     console.log("Logged in");
   }
   reloadPage() {
-    location.reload(); //to change the navbar status
+    for (let i = 1; i <= 2; i++) {
+      setTimeout(() => location.reload(), 2000);
+    }
   }
 
 }

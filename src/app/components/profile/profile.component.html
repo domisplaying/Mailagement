@@ -1,5 +1,5 @@
 <div class="container-fluid">
-    <form [formGroup]="updateUserForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="updateUserForm" (ngSubmit)="onSubmit(); open(update)">
         <div class="title">My Profile</div>
         <div class="content">
             <div class="user-details">
@@ -31,4 +31,66 @@
         </div>
         <button class="myButton" type="submit">Update</button>
     </form>
+    <button class="deleteButton" (click)="deleteUser(); open(delete)">Delete profile</button>
+    <button class="logoutButton" (click)="open(logout)">Logout</button>
 </div>
+
+<ng-template #update let-modal>
+    <div class="modal-header">
+      <button type="button" class="close" aria-label="Close" routerLink="/profile" routerLinkActive="activate"
+        (click)="modal.dismiss('Cross click');">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-sm-6 col-sm-offset-3">
+          <p>Update successful</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-dark" routerLink="/profile" routerLinkActive="activate"
+        (click)="modal.close('Save click');">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #delete let-modal>
+    <div class="modal-header">
+      <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
+        (click)="modal.dismiss('Cross click');">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-sm-6 col-sm-offset-3">
+          <p>Your account has been deleted</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+        (click)="modal.close('Save click');">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #logout let-modal>
+    <div class="modal-header">
+      <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
+        (click)="modal.dismiss('Cross click'); logoutUser();">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-sm-6 col-sm-offset-3">
+          <p>You have been logged out</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+        (click)="modal.close('Save click'); logoutUser();">Close</button>
+    </div>
+</ng-template>
