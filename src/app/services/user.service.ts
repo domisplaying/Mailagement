@@ -6,6 +6,7 @@ import { myUser } from '../models/myUser';
 })
 export class UserService {
   changeIndex!: number;
+  currentRole!: string;
 
   private listOfUsers: myUser[] = [
     {
@@ -55,6 +56,16 @@ export class UserService {
   updateUser(userId: number, item: myUser): void {
     this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
     this.listOfUsers[this.changeIndex] = item;
+  }
+  changeRole(userId: number): void {
+    this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
+    this.currentRole = this.listOfUsers[this.changeIndex].roles;
+    if (this.currentRole == "user") {
+      this.listOfUsers[this.changeIndex].roles = "admin";
+    }
+    else {
+      this.listOfUsers[this.changeIndex].roles = "user";
+    }
   }
   deleteUser(userId: number) {
     this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
