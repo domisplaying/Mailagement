@@ -1,1 +1,16 @@
-<p>users works!</p>
+<div class="container-fluid users">
+    <div class="title">Users</div>
+    <div class="info-details" *ngFor="let item of listOfUsers">
+        <div class="info-box">
+            <div class="container-fluid info">
+                <div class="info-item">
+                    <p>Username: {{ item.username }}</p>
+                    <p>Address: {{ item.address }}</p>
+                    <p>Name: {{ item.firstName }} {{ item.lastName }}</p>
+                    <p>Email: {{ item.email }}</p>
+                    <p>Role: {{ item.roles }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

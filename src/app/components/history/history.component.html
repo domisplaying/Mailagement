@@ -17,7 +17,7 @@
             <div class="container-fluid info" *ngFor="let item of userPurchaseInfo">
                 <div class="info-item">
                     <p>Type: {{ item.type }}</p>
-                    <p>Date: {{ item.date }}</p>
+                    <p>Date: {{ item.date }} </p>
                     <div *ngFor="let number of item.items; index as i">
                         <p>Item {{ i + 1 }}: {{ number }}</p>
                     </div>

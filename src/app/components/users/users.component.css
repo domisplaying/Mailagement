@@ -1,0 +1,37 @@
+.users {
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 25px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.itemBox {
+    height: 500px;
+    width: 200x;
+    background-color: white;
+    border: 2px black;
+}
+.container-fluid .info-details {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 12px 0;
+}
+.info-details .info-box{
+    margin-bottom: 25px;
+    width: calc(100% / 2 - 20px);
+}
+.container-fluid .info {
+    height: auto;
+    width: 500px;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 2px solid;
+    background-color: white;
+}
+.info-item {
+    font-size: 25px;
+}
