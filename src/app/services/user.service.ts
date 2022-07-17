@@ -7,6 +7,8 @@ import { myUser } from '../models/myUser';
 export class UserService {
   changeIndex!: number;
   currentRole!: string;
+  removeTemporarily!: myUser;
+  latestId!: number;
 
   private listOfUsers: myUser[] = [
     {
@@ -61,7 +63,10 @@ export class UserService {
     }
   }
   getLatestUserId(): number {
-    return this.listOfUsers.pop()!.id; //get the last id in the list of users
+    this.removeTemporarily = this.listOfUsers.pop()!;
+    this.latestId = this.removeTemporarily.id;
+    this.listOfUsers.push(this.removeTemporarily);
+    return this.latestId;
   }
   addUser(item: myUser): void {
     this.listOfUsers.push(item);

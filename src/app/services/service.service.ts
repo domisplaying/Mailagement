@@ -8,6 +8,8 @@ import { purchases } from '../models/purchases';
 export class ServiceService {
   userMailInfo: mail[] = [];
   userPurchaseInfo: purchases[] = [];
+  removeTemporarily!: any;
+  latestId!: number;
 
   private listOfMail: mail[] = [
     {
@@ -118,7 +120,10 @@ export class ServiceService {
     return this.userMailInfo;
   }
   getLatestMailId(): number {
-    return this.listOfMail.pop()!.id;
+    this.removeTemporarily = this.listOfMail.pop()!;
+    this.latestId = this.removeTemporarily.id;
+    this.listOfMail.push(this.removeTemporarily);
+    return this.latestId;
   } 
   addMail(item: mail): void {
     this.listOfMail.push(item);
@@ -136,7 +141,10 @@ export class ServiceService {
     return this.userPurchaseInfo;
   }
   getLatestPurchaseId(): number {
-    return this.listOfPurchases.pop()!.id;
+    this.removeTemporarily = this.listOfPurchases.pop()!;
+    this.latestId = this.removeTemporarily.id;
+    this.listOfPurchases.push(this.removeTemporarily);
+    return this.latestId;
   } 
   addPurchase(item: purchases): void {
     this.listOfPurchases.push(item);

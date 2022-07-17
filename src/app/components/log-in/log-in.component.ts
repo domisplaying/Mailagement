@@ -47,10 +47,5 @@ export class LogInComponent implements OnInit {
       this.loggedIn = true;
     }
   }
-  reloadPage() {
-    for (let i = 1; i <= 2; i++) {
-      setTimeout(() => location.reload(), 2000);
-    }
-  }
 
 }

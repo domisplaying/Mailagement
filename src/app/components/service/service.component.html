@@ -9,7 +9,7 @@
         <p class="text">Online Store</p>
     </div>
     <div class="container-fluid" *ngIf="physicalMail">
-        <form [formGroup]="sendMailForm" (ngSubmit)="onSubmitMail()">
+        <form [formGroup]="sendMailForm" (ngSubmit)="onSubmitMail(); open(mailConfirmation)">
             <div class="title">Send Mail</div>
             <div class="content">
                 <div class="user-details">
@@ -50,7 +50,7 @@
             <img class="img-fluid buttonImage" src="assets/up_arrow.png" (click)="upQuantity(item)">
             <img class="img-fluid buttonImage" src="assets/down_arrow.png" (click)="downQuantity(item)">
         </div>
-        <form [formGroup]="purchaseForm" (ngSubmit)="onSubmitPurchase()">
+        <form [formGroup]="purchaseForm" (ngSubmit)="onSubmitPurchase(); open(purchaseConfirmation)">
             <div class="user-details">
                 <div class="input-box">
                     <p class="title">Your details</p>
@@ -80,26 +80,26 @@
     </div>
 </div>
 
-<ng-template #purchaseConfirmation let-modal>
+<ng-template #mailConfirmation let-modal>
     <div class="modal-header text-center">
-        <p class="modal-title w-100 modalText">Confirmation</p>
+        <p class="modal-title w-100 modalText">Successful</p>
         <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
     <div class="modal-body text-center">
-        <p class="modal-title w-100 modalText">Do you wish to make this purchase?</p>
+        <p class="modal-title w-100 modalText">Mail has been sent successfully</p>
     </div>
     <div class="modal-footer">
         <button mat-raised-button color="primary" routerLink="/service" routerLinkActive="activate"
-            (click)="modal.close('Save click'); onSubmitPurchase(); open(purchaseSuccessful)">Yes</button>
+            (click)="modal.close('Save click')">Yes</button>
         <div class="spacing"></div>
         <button mat-raised-button color="warn" routerLink="/service" routerLinkActive="activate"
             (click)="modal.close('Save click');">No</button>
     </div>
 </ng-template>
 
-<ng-template #purchaseSuccessful let-modal>
+<ng-template #purchaseConfirmation let-modal>
     <div class="modal-header text-center">
         <p class="modal-title w-100 modalText">Successful</p>
         <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">

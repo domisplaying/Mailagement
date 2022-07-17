@@ -35,9 +35,6 @@ export class UserDetailsComponent implements OnInit {
     this.userService.deleteUser(this.id);
     if (this.loggedInUser == this.id) { //if user deletes his own account
       sessionStorage.clear();
-      for (let i = 1; i <= 2; i++) {
-        setTimeout(() => location.reload(), 2000); //after 2 seconds, reload the page so that navbar can update
-      }
     }
   }
   changeRole() {

@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
-import { NumberLiteralType } from 'typescript';
 
 @Component({
   selector: 'app-updates',
@@ -22,6 +21,11 @@ export class UpdatesComponent implements OnInit {
 
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
+    console.log(this.availableStock[0]);
+    console.log(this.availableStock[1]);
+    console.log(this.availableStock[2]);
+    console.log(this.availableStock.length);
+    console.log(this.availableStock);
     this.latestStockId = this.stockService.getLatestStockId();
     this.addStockForm = this.fb.group({
       id: 0,

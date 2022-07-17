@@ -53,15 +53,9 @@ export class ProfileComponent implements OnInit {
   deleteUser() {
     this.userService.deleteUser(this.userId);
     sessionStorage.clear();
-    for (let i = 1; i <= 2; i++) {
-      setTimeout(() => location.reload(), 2000); //after 2 seconds, reload the page so that navbar can update
-    }
   }
   logoutUser(): void {
     sessionStorage.clear();
-    for (let i = 1; i <= 2; i++) {
-      setTimeout(() => location.reload(), 2000);
-    }
   }
   open(item: any) {
     this.modalService.open(item);

@@ -1,8 +1,8 @@
 <div class="container-fluid update">
     <div class="title">Updates for Online Store</div>
     <div class="container-fluid">
-        <div class="container-fluid itemBox" *ngFor="let item of availableStock; index as i">
-            <p class="itemText">Item number: {{ i+1 }}</p>
+        <div class="container-fluid itemBox" *ngFor="let item of availableStock;">
+            <p class="itemText">Item number: {{ item.id }}</p>
             <p class="itemText">Name: {{ item.name }}</p>
             <p class="itemText">Price: {{ item.price }}
             </p>

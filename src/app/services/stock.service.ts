@@ -6,6 +6,8 @@ import { inStock } from '../models/inStock';
 })
 export class StockService {
   changeIndex!: number;
+  removeTemporarily!: inStock;
+  latestId!: number;
 
   private stockList: inStock[] = [
     {
@@ -39,7 +41,10 @@ export class StockService {
     }
   }
   getLatestStockId(): number {
-    return this.stockList.pop()!.id;
+    this.removeTemporarily = this.stockList.pop()!;
+    this.latestId = this.removeTemporarily.id;
+    this.stockList.push(this.removeTemporarily);
+    return this.latestId;
   }
   addStock(item: inStock): void {
     this.stockList.push(item);
