@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { inStock } from '../models/inStock';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -28,8 +29,15 @@ export class StockService {
     }
   ]
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
+  url: string = "http://localhost:3000/api/stocks";
+
+  insertStock(name: string, quantity: number, price: number, cart: 0, image: string) {
+    return this.http.post<any[]>(this.url, { 'name': name, "quantity": quantity, "price": price, "cart": cart, "image": image });
+  }
+
+  //mock data
   getStock(): inStock[] {
     return this.stockList;
   }

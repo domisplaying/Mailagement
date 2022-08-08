@@ -37,20 +37,28 @@ export class UpdatesComponent implements OnInit {
     })
   }
   onSubmit() {
-    this.newStock = new inStock();
+    this.stockService.insertStock(this.addStockForm.value.name, this.addStockForm.value.quantity,
+      this.addStockForm.value.price, this.addStockForm.value.cart, this.addStockForm.value.image).subscribe(
+        results => {
+          location.reload();
+        }
+      )
 
-    this.newStock.id = this.latestStockId + 1;
-    this.newStock.name = this.addStockForm.value.name;
-    this.newStock.quantity = this.addStockForm.value.quantity;
-    this.newStock.price = this.addStockForm.value.price;
-    this.newStock.cart = 0;
-    this.newStock.image = this.addStockForm.value.image;
+    //mock data
+    // this.newStock = new inStock();
 
-    this.stockService.addStock(this.newStock);
-    this.addStockForm.reset();
+    // this.newStock.id = this.latestStockId + 1;
+    // this.newStock.name = this.addStockForm.value.name;
+    // this.newStock.quantity = this.addStockForm.value.quantity;
+    // this.newStock.price = this.addStockForm.value.price;
+    // this.newStock.cart = 0;
+    // this.newStock.image = this.addStockForm.value.image;
 
-    console.log(this.stockService.getStock());
-    console.log(this.newStock);
+    // this.stockService.addStock(this.newStock);
+    // this.addStockForm.reset();
+
+    // console.log(this.stockService.getStock());
+    // console.log(this.newStock);
   }
   open(content: any) {
     this.modalService.open(content);
