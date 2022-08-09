@@ -10,14 +10,21 @@ import { inStock } from 'src/app/models/inStock';
   styleUrls: ['./updates.component.css']
 })
 export class UpdatesComponent implements OnInit {
-  availableStock!: inStock[];
   addStockForm!: FormGroup;
+  stocks: any = [];
+
+  //mock data
+  availableStock!: inStock[];
   newStock!: inStock;
   chosenStock!: inStock;
   latestStockId!: number;
 
   constructor(private fb: FormBuilder,
-    private modalService: NgbModal, private stockService: StockService) { }
+    private modalService: NgbModal, private stockService: StockService) {
+      this.stockService.getAllStock().subscribe(stocks => {
+        this.stocks = stocks;
+      })
+     }
 
   ngOnInit(): void {
     this.availableStock = this.stockService.getStock();
@@ -38,7 +45,7 @@ export class UpdatesComponent implements OnInit {
   }
   onSubmit() {
     this.stockService.insertStock(this.addStockForm.value.name, this.addStockForm.value.quantity,
-      this.addStockForm.value.price, this.addStockForm.value.cart, this.addStockForm.value.image).subscribe(
+      this.addStockForm.value.price, 0, this.addStockForm.value.image).subscribe(
         results => {
           location.reload();
         }

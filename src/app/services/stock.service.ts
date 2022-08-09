@@ -37,6 +37,10 @@ export class StockService {
     return this.http.post<any[]>(this.url, { 'name': name, "quantity": quantity, "price": price, "cart": cart, "image": image });
   }
 
+  getAllStock() {
+    return this.http.get<any[]>(this.url);
+  }
+
   //mock data
   getStock(): inStock[] {
     return this.stockList;

@@ -20,12 +20,21 @@ MongoClient.connect('mongodb+srv://test1:testone1@fwebcluster.8dhmji6.mongodb.ne
     db = database.db('Mailagement');
 });
 
-// create new post
-router.route('/stocks').post(function (req, res) {
-db.collection('stocks').insertOne(req.body, (err, results) => {
-    if (err) return console.log(err);
-    console.log('saved to database');
-    res.send(results);
+//get stock
+router.route('/stocks').get(function (req, res) {
+    db.collection('stocks').find().toArray(function (err, results) {
+        if (err) return console.log(err);
+        console.log(results);
+        res.send(results);
+    });
 });
+
+// create new stock
+router.route('/stocks').post(function (req, res) {
+    db.collection('stocks').insertOne(req.body, (err, results) => {
+        if (err) return console.log(err);
+        console.log('saved to database');
+        res.send(results);
+    });
 });
 module.exports = router;
