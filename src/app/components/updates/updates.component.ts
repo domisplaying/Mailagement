@@ -14,10 +14,10 @@ export class UpdatesComponent implements OnInit {
   stocks: any = [];
 
   //mock data
-  availableStock!: inStock[];
-  newStock!: inStock;
-  chosenStock!: inStock;
-  latestStockId!: number;
+  // availableStock!: inStock[];
+  // newStock!: inStock;
+  // chosenStock!: inStock;
+  // latestStockId!: number;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService) {
@@ -27,13 +27,14 @@ export class UpdatesComponent implements OnInit {
      }
 
   ngOnInit(): void {
-    this.availableStock = this.stockService.getStock();
-    console.log(this.availableStock[0]);
-    console.log(this.availableStock[1]);
-    console.log(this.availableStock[2]);
-    console.log(this.availableStock.length);
-    console.log(this.availableStock);
-    this.latestStockId = this.stockService.getLatestStockId();
+    //mock data
+    // this.availableStock = this.stockService.getStock();
+    // console.log(this.availableStock[0]);
+    // console.log(this.availableStock[1]);
+    // console.log(this.availableStock[2]);
+    // console.log(this.availableStock.length);
+    // console.log(this.availableStock);
+    // this.latestStockId = this.stockService.getLatestStockId();
     this.addStockForm = this.fb.group({
       id: 0,
       name: "",
@@ -77,7 +78,7 @@ export class UpdatesComponent implements OnInit {
     })
   }
 
-  removeStock(id: number): void {
-    this.stockService.deleteStock(id);
-  }
+  // removeStock(id: number): void {
+  //   this.stockService.deleteStock(id);
+  // }
 }

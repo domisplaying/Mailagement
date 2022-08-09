@@ -9,7 +9,7 @@
             <p class="itemText">In stock: {{ item.quantity }}</p>
             <p class="itemText">Image: {{ item.image }}
             </p>
-            <button class="editButton" [routerLink]="['/edit', item.id]">Edit</button>
+            <button class="editButton" [routerLink]="['/edit', item._id]">Edit</button>
             <button class="deleteButton" (click)="open(delete); deleteStock(item._id)">Delete</button>
         </div>
         <div class="container-fluid itemBox">
