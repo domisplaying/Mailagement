@@ -29,29 +29,11 @@ router.route('/stocks').get(function (req, res) {
     });
 });
 
-//get specific stock
-router.route('/stocks/:_id').get(function (req, res) {
-    db.collection('stocks').find({"_id": ObjectId(req.params._id) }).toArray(function (err, results) {
-        if (err) return console.log(err);
-        console.log(results);
-        res.send(results);
-    });
-});
-
 // create new stock
 router.route('/stocks').post(function (req, res) {
     db.collection('stocks').insertOne(req.body, (err, results) => {
         if (err) return console.log(err);
         console.log('saved to database');
-        res.send(results);
-    });
-});
-
-// update stock
-router.route('/stocks/:_id').put(function (req, res) {
-    db.collection('stocks').updateOne({ "_id": ObjectId(req.params._id) }, {
-        $set: req.body
-    }, (err, results) => {
         res.send(results);
     });
 });

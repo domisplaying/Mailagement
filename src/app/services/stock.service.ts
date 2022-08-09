@@ -41,16 +41,6 @@ export class StockService {
     return this.http.get<any[]>(this.url);
   }
 
-  getSpecificStock() {
-    return this.http.get<any[]>(this.url);
-  }
-
-  updateStock(_id: number, name: string, quantity: number, price: number, cart: 0, image: string) {
-    return this.http.put<any[]>(this.url + "/" + _id, {
-      'name': name, "quantity": quantity, "price": price, "cart": cart, "image": image
-    });
-  }
-
   removeStock(_id: number) {
     return this.http.delete<any[]>(this.url + "/" + _id);
   }
@@ -66,21 +56,21 @@ export class StockService {
       }
     }
   }
-  // getLatestStockId(): number {
-  //   this.removeTemporarily = this.stockList.pop()!;
-  //   this.latestId = this.removeTemporarily.id;
-  //   this.stockList.push(this.removeTemporarily);
-  //   return this.latestId;
-  // }
-  // addStock(item: inStock): void {
-  //   this.stockList.push(item);
-  // }
-  // updateStock(id: number, item: inStock): void {
-  //   this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
-  //   this.stockList[this.changeIndex] = item;
-  // }
-  // deleteStock(id: number) {
-  //   this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
-  //   this.stockList.splice(this.changeIndex);
-  // }
+  getLatestStockId(): number {
+    this.removeTemporarily = this.stockList.pop()!;
+    this.latestId = this.removeTemporarily.id;
+    this.stockList.push(this.removeTemporarily);
+    return this.latestId;
+  }
+  addStock(item: inStock): void {
+    this.stockList.push(item);
+  }
+  updateStock(id: number, item: inStock): void {
+    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+    this.stockList[this.changeIndex] = item;
+  }
+  deleteStock(id: number) {
+    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+    this.stockList.splice(this.changeIndex);
+  }
 }
