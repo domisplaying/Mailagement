@@ -41,6 +41,10 @@ export class StockService {
     return this.http.get<any[]>(this.url);
   }
 
+  removeStock(_id: number) {
+    return this.http.delete<any[]>(this.url + "/" + _id);
+  }
+
   //mock data
   getStock(): inStock[] {
     return this.stockList;
@@ -60,7 +64,7 @@ export class StockService {
   }
   addStock(item: inStock): void {
     this.stockList.push(item);
-  } 
+  }
   updateStock(id: number, item: inStock): void {
     this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
     this.stockList[this.changeIndex] = item;

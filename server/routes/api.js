@@ -37,4 +37,13 @@ router.route('/stocks').post(function (req, res) {
         res.send(results);
     });
 });
+
+// delete stock
+router.route('/stocks/:_id').delete(function (req, res) {
+    db.collection('stocks').deleteOne({ "_id": ObjectId(req.params._id) }, (err,
+        results) => {
+        res.send(results);
+    });
+});
+
 module.exports = router;

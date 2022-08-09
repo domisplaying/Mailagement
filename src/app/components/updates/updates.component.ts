@@ -70,6 +70,13 @@ export class UpdatesComponent implements OnInit {
   open(content: any) {
     this.modalService.open(content);
   }
+
+  deleteStock(id: number) {
+    this.stockService.removeStock(id).subscribe(results => {
+      location.reload();
+    })
+  }
+
   removeStock(id: number): void {
     this.stockService.deleteStock(id);
   }
