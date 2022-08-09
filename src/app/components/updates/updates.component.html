@@ -3,13 +3,22 @@
     <div class="container-fluid">
         <div class="container-fluid itemBox" *ngFor="let item of stocks; index as i">
             <p class="itemText">Item number: {{ i + 1 }}</p>
-            <p class="itemText">Name: {{ item.name }}</p>
-            <p class="itemText">Price: {{ item.price }}
-            </p>
-            <p class="itemText">In stock: {{ item.quantity }}</p>
-            <p class="itemText">Image: {{ item.image }}
-            </p>
-            <button class="editButton" [routerLink]="['/edit', item.id]">Edit</button>
+            <span>
+                Name: <input type="text" class="itemText" value={{item.name}} id={{item._id}}_name>
+            </span>
+            <br>
+            <span>
+                Price: <input type="number" class="itemText" value={{item.price}} id={{item._id}}_price>
+            </span>
+            <br>
+            <span>
+                Quantity: <input type="number" class="itemText" value={{item.quantity}} id={{item._id}}_quantity>
+            </span>
+            <br>
+            <span>
+                Image: <input type="text" class="itemText" value={{item.image}} id={{item._id}}_image>
+            </span>
+            <button class="editButton" (click)="updateStock(item._id)">Edit</button>
             <button class="deleteButton" (click)="open(delete); deleteStock(item._id)">Delete</button>
         </div>
         <div class="container-fluid itemBox">

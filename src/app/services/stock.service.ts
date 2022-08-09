@@ -41,6 +41,13 @@ export class StockService {
     return this.http.get<any[]>(this.url);
   }
 
+  //perform HTTP put request to /api/posts/_id
+  updateStock(_id: number, name: string, quantity: number, price: number, cart: number, image: string) {
+    return this.http.put<any[]>(this.url + "/" + _id, {
+      'name': name, "quantity": quantity, "price": price, "cart": cart, "image": image
+    });
+  }
+
   removeStock(_id: number) {
     return this.http.delete<any[]>(this.url + "/" + _id);
   }
@@ -65,12 +72,12 @@ export class StockService {
   addStock(item: inStock): void {
     this.stockList.push(item);
   }
-  updateStock(id: number, item: inStock): void {
-    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
-    this.stockList[this.changeIndex] = item;
-  }
-  deleteStock(id: number) {
-    this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
-    this.stockList.splice(this.changeIndex);
-  }
+  // updateStock(id: number, item: inStock): void {
+  //   this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+  //   this.stockList[this.changeIndex] = item;
+  // }
+  // deleteStock(id: number) {
+  //   this.changeIndex = this.stockList.map(object => object.id).indexOf(id);
+  //   this.stockList.splice(this.changeIndex);
+  // }
 }

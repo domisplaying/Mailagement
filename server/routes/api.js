@@ -38,6 +38,15 @@ router.route('/stocks').post(function (req, res) {
     });
 });
 
+// update stock
+router.route('/stocks/:_id').put(function (req, res) {
+    db.collection('stocks').updateOne({ "_id": ObjectId(req.params._id) }, {
+        $set: req.body
+    }, (err, results) => {
+        res.send(results);
+    });
+});
+
 // delete stock
 router.route('/stocks/:_id').delete(function (req, res) {
     db.collection('stocks').deleteOne({ "_id": ObjectId(req.params._id) }, (err,

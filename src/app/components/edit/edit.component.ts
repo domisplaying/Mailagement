@@ -45,7 +45,7 @@ export class EditComponent implements OnInit {
     this.newStock.cart - this.oldStock.cart;
     this.newStock.image = this.updateStockForm.value.image;
 
-    this.stockService.updateStock(this.oldStock.id, this.newStock);
+    //this.stockService.updateStock(this.oldStock.id, this.newStock);
     console.log(this.newStock);
     console.log(this.stockService.getStock());
   }

@@ -77,7 +77,20 @@ export class UpdatesComponent implements OnInit {
     })
   }
 
-  removeStock(id: number): void {
-    this.stockService.deleteStock(id);
+  updateStock(_id: number) {
+    var cart = 0;
+    var name = (document.getElementById(_id + '_name') as HTMLInputElement).value;
+    var price = (document.getElementById(_id + '_price') as HTMLInputElement).value;
+    var quantity = (document.getElementById(_id + '_quantity') as HTMLInputElement).value;
+    var image = (document.getElementById(_id + '_image') as HTMLInputElement).value;
+    this.stockService.updateStock(_id, name, parseInt(quantity), parseInt(price), cart, image).subscribe(
+      results => {
+        location.reload();
+      }
+    )
   }
+
+  // removeStock(id: number): void {
+  //   this.stockService.deleteStock(id);
+  // }
 }
