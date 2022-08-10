@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from 'src/app/services/user.service';
 import { myUser } from 'src/app/models/myUser';
+import { AuthService } from 'src/app/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-up',
@@ -15,7 +17,8 @@ export class SignUpComponent implements OnInit {
   latestUserId!: number;
 
   constructor(private fb: FormBuilder, private userService: UserService,
-    private modalService: NgbModal) { }
+    private modalService: NgbModal, private authService: AuthService,
+    private router: Router) { }
 
   ngOnInit(): void {
     console.log("Does it work")
@@ -24,13 +27,13 @@ export class SignUpComponent implements OnInit {
     console.log(this.latestUserId);
 
     this.signUpForm = this.fb.group({
-      id: 0,
       username: '',
       address: '',
       password: '',
       firstName: '',
       lastName: '',
-      email: ''
+      email: '',
+      role: ''
     })
   }
 
@@ -39,22 +42,29 @@ export class SignUpComponent implements OnInit {
   }
 
   onSubmit() {
-    this.newUser = new myUser();
+    //mock data
+    // this.newUser = new myUser();
 
-    this.newUser.id = this.latestUserId + 1;
-    this.newUser.username = this.signUpForm.value.username;
-    this.newUser.address = this.signUpForm.value.address;
-    this.newUser.password = this.signUpForm.value.password;
-    this.newUser.firstName = this.signUpForm.value.firstName;
-    this.newUser.lastName = this.signUpForm.value.lastName;
-    this.newUser.email = this.signUpForm.value.email;
-    this.newUser.roles = "user";
+    // this.newUser.id = this.latestUserId + 1;
+    // this.newUser.username = this.signUpForm.value.username;
+    // this.newUser.address = this.signUpForm.value.address;
+    // this.newUser.password = this.signUpForm.value.password;
+    // this.newUser.firstName = this.signUpForm.value.firstName;
+    // this.newUser.lastName = this.signUpForm.value.lastName;
+    // this.newUser.email = this.signUpForm.value.email;
+    // this.newUser.roles = "user";
 
-    this.userService.addUser(this.newUser);
+    // this.userService.addUser(this.newUser);
+
+    this.authService.regUser(this.signUpForm.value.username, this.signUpForm.value.password,
+      this.signUpForm.value.address, this.signUpForm.value.firstName, this.signUpForm.value.lastName,
+      this.signUpForm.value.email, 'user').subscribe();
+      this.router.navigateByUrl('/login');
+
     this.signUpForm.reset();
 
-    console.log(this.userService.getUsers());
-    console.log(this.newUser);
+    // console.log(this.userService.getUsers());
+    // console.log(this.newUser);
   }
 
 }

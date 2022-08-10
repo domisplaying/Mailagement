@@ -20,6 +20,7 @@ import { UpdatesComponent } from './components/updates/updates.component';
 import { UserService } from './services/user.service';
 import { ServiceService } from './services/service.service';
 import { StockService } from './services/stock.service';
+import { AuthService } from './services/auth.service';
 import { EditComponent } from './components/edit/edit.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
@@ -48,7 +49,7 @@ import { UserDetailsComponent } from './components/user-details/user-details.com
     MatButtonModule,
     HttpClientModule
   ],
-  providers: [UserService, StockService, ServiceService],
+  providers: [UserService, StockService, ServiceService, AuthService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
