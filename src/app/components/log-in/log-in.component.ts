@@ -45,6 +45,7 @@ export class LogInComponent implements OnInit {
         this.results = data; //results declared earlier
         if (this.results[0].auth) {
           this.authService.setSecureToken(this.loginForm.value.username);
+          this.authService.setUserRole(this.results[0].role);
           this.router.navigateByUrl('/service'); //after logging in, where do I go?
         }
         else {

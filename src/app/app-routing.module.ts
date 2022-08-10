@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './auth.guard';
+
 import { LogInComponent } from './components/log-in/log-in.component';
 import { SignUpComponent } from './components/sign-up/sign-up.component';
 import { HistoryComponent } from './components/history/history.component';
@@ -14,10 +16,14 @@ const routes: Routes = [
   {path: '', component: LogInComponent},
   {path: 'login', component: LogInComponent},
   {path: 'signup', component: SignUpComponent},
-  {path: 'history', component: HistoryComponent},
-  {path: 'service', component: ServiceComponent},
-  {path: 'users', component: UsersComponent},
-  {path: 'updates', component: UpdatesComponent},
+  {path: 'history', component: HistoryComponent, canActivate: [AuthGuard],
+    data: {permission: {only: ["user"]}}},
+  {path: 'service', component: ServiceComponent, canActivate: [AuthGuard],
+    data: {permission: {only: ["user"]}}},
+  {path: 'users', component: UsersComponent, canActivate: [AuthGuard],
+    data: {permission: {only: ["admin"]}}},
+  {path: 'updates', component: UpdatesComponent, canActivate: [AuthGuard],
+   data: {permission: {only: ["admin"]}}},
   {path: 'edit/:id', component: EditComponent},
   {path: 'profile', component: ProfileComponent},
   {path: 'details/:id', component: UserDetailsComponent}

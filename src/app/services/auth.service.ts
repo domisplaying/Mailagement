@@ -13,7 +13,7 @@ export class AuthService {
   regUser(username: string, pw: string, address: string, firstName: string,
     lastName: string, email: string, role: string) {
     return this.http.post<any[]>(this.regUserUrl, {
-      'username': username, 'password': pw, 
+      'username': username, 'password': pw,
       'address': address, 'firstName': firstName,
       'lastName': lastName, 'email': email,
       'role': role
@@ -40,5 +40,14 @@ export class AuthService {
   logout() {
     sessionStorage.removeItem("LoggedIn");
     sessionStorage.removeItem("UserRole");
+  }
+  isLoggedIn() {
+    return this.getSecureToken() !== null;
+  }
+  isAdmin() {
+    return (this.getUserRole() == "admin");
+  }
+  isUser() {
+    return (this.getUserRole() == "user" || this.getUserRole() == "admin");
   }
 }
