@@ -1,96 +1,93 @@
 <div class="container-fluid">
-    <form [formGroup]="updateUserForm" (ngSubmit)="onSubmit(); open(update)">
-        <div class="title">My Profile</div>
-        <div class="content">
-            <div class="user-details">
-                <div class="input-box">
-                    <span class="details">Username</span>
-                    <input type="text" formControlName="username" id="updateUsername">
-                </div>
-                <div class="input-box">
-                    <span class="details">First Name</span>
-                    <input type="text" formControlName="firstName" id="updateFirstName">
-                </div>
-                <div class="input-box">
-                    <span class="details">Address</span>
-                    <input type="text" formControlName="address" id="updateAddress">
-                </div>
-                <div class="input-box">
-                    <span class="details">Last Name</span>
-                    <input type="text" formControlName="lastName" id="updateLastName">
-                </div>
-                <div class="input-box">
-                    <span class="details">Password</span>
-                    <input type="password" formControlName="password" id="updatePassword">
-                </div>
-                <div class="input-box">
-                    <span class="details">Email</span>
-                    <input type="email" formControlName="email" id="updateEmail">
-                </div>
-            </div>
-        </div>
-        <button class="myButton" type="submit">Update</button>
-    </form>
-    <button class="deleteButton" (click)="deleteUser(); open(delete)">Delete profile</button>
-    <button class="logoutButton" (click)="open(logout)">Logout</button>
+  <form>
+  <div class="title">My Profile</div>
+  <div class="content">
+    <div class="user-details">
+      <div class="input-box">
+        <span class="details">Username</span>
+        <input type="text" value={{profile.username}} id={{profile._id}}_username>
+      </div>
+      <div class="input-box">
+        <span class="details">First Name</span>
+        <input type="text" value={{profile.firstName}} id={{profile._id}}_firstName>
+      </div>
+      <div class="input-box">
+        <span class="details">Address</span>
+        <input type="text" value={{profile.address}} id={{profile._id}}_address>
+      </div>
+      <div class="input-box">
+        <span class="details">Last Name</span>
+        <input type="text" value={{profile.lastName}} id={{profile._id}}_lastName>
+      </div>
+      <div class="input-box">
+        <span class="details">Email</span>
+        <input type="email" value={{profile.email}} id={{profile._id}}_email>
+      </div>
+    </div>
+  </div>
+  </form>
+  <!--<button class="myButton" type="submit">Update</button>-->
+  <button class="deleteButton" (click)="deleteUser(profile._id); open(delete)">Delete profile</button>
+  <button class="updateButton" (click)="updateUser(profile._id); open(update)">Update</button>
+  <button class="logoutButton" (click)="open(logout)">Logout</button>
 </div>
 
 <ng-template #update let-modal>
-    <div class="modal-header">
-      <button type="button" class="close" aria-label="Close" routerLink="/profile" routerLinkActive="activate"
-        (click)="modal.dismiss('Cross click');">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="row">
-        <div class="col-sm-6 col-sm-offset-3">
-          <p>Update successful</p>
-        </div>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" routerLink="/profile" routerLinkActive="activate"
+      (click)="modal.dismiss('Cross click');">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>Update successful</p>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" routerLink="/profile" routerLinkActive="activate"
-        (click)="modal.close('Save click');">Close</button>
-    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/profile" routerLinkActive="activate"
+      (click)="modal.close('Save click');">Close</button>
+  </div>
 </ng-template>
 
 <ng-template #delete let-modal>
-    <div class="modal-header">
-      <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.dismiss('Cross click');">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="row">
-        <div class="col-sm-6 col-sm-offset-3">
-          <p>Your account has been deleted</p>
-        </div>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.dismiss('Cross click');">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>Your account has been deleted</p>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.close('Save click');">Close</button>
-    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.close('Save click');">Close</button>
+  </div>
 </ng-template>
 
 <ng-template #logout let-modal>
-    <div class="modal-header">
-      <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.dismiss('Cross click'); logoutUser();">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="row">
-        <div class="col-sm-6 col-sm-offset-3">
-          <p>You have been logged out</p>
-        </div>
+  <div class="modal-header">
+    <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.dismiss('Cross click'); logoutUser();">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <p>You have been logged out</p>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
-        (click)="modal.close('Save click'); logoutUser();">Close</button>
-    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" routerLink="/login" routerLinkActive="activate"
+      (click)="modal.close('Save click'); logoutUser();">Close</button>
+  </div>
 </ng-template>

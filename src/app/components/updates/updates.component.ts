@@ -41,6 +41,7 @@ export class UpdatesComponent implements OnInit {
       price: null,
       cart: null,
       image: ""
+      
     })
   }
   onSubmit() {

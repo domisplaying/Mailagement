@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { myUser } from '../models/myUser';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -43,7 +44,25 @@ export class UserService {
     }
   ];
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
+
+  url: string = "http://localhost:3000/api/users";
+
+  getProfile(username: string) {
+    return this.http.post<any[]>(this.url, {
+      'username': username
+    });
+  }
+
+  updateUser(_id: number, username: string, address: string, firstName: string, lastName: string, email: string) {
+    return this.http.put<any[]>(this.url + "/" + _id, {
+      'username': username, 'address': address, 'firstName': firstName, 'lastName': lastName, 'email': email
+    });
+  }
+
+  deleteUser(_id: number) {
+    return this.http.delete<any[]>(this.url + "/" + _id);
+  }
 
   //mock data
   getUsers(): myUser[] {
@@ -72,10 +91,10 @@ export class UserService {
   addUser(item: myUser): void {
     this.listOfUsers.push(item);
   }
-  updateUser(userId: number, item: myUser): void {
-    this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
-    this.listOfUsers[this.changeIndex] = item;
-  }
+  // updateUser(userId: number, item: myUser): void {
+  //   this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
+  //   this.listOfUsers[this.changeIndex] = item;
+  // }
   changeRole(userId: number): void {
     this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
     this.currentRole = this.listOfUsers[this.changeIndex].roles;
@@ -86,8 +105,8 @@ export class UserService {
       this.listOfUsers[this.changeIndex].roles = "user";
     }
   }
-  deleteUser(userId: number) {
-    this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
-    this.listOfUsers.splice(this.changeIndex);
-  }
+  // deleteUser(userId: number) {
+  //   this.changeIndex = this.listOfUsers.map(object => object.id).indexOf(userId);
+  //   this.listOfUsers.splice(this.changeIndex);
+  // }
 }

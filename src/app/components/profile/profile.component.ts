@@ -12,57 +12,64 @@ import { myUser } from 'src/app/models/myUser';
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnInit {
-  updateUserForm!: FormGroup;
+  //updateUserForm!: FormGroup;
   newProfile!: myUser;
   oldProfile!: myUser;
   userId!: number;
+  profile: any = {};
+  private sub: any;
 
   constructor(private fb: FormBuilder, private userService: UserService,
-    private modalService: NgbModal, private authService: AuthService, private router: Router) { }
+    private modalService: NgbModal, private authService: AuthService, private router: Router) {
+      this.userService.getProfile(sessionStorage.getItem("LoggedIn")!.toString()).subscribe(x => {
+        this.profile = x[0];
+      })
+    }
 
   ngOnInit(): void {
-    //mock data
-    // this.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    // console.log(this.userId);
-    // console.log(this.userService.getUsers());
-    // this.oldProfile = this.userService.getSpecificUser(this.userId);
-    // console.log(this.oldProfile);
-    this.updateUserForm = this.fb.group({
-      username: "Hello",
-      address: "Hello",
-      firstName: "Hello",
-      lastName: "Hello",
-      email: "Hello",
-      password: "Hello"
-      // username: this.oldProfile.username,
-      // address: this.oldProfile.address,
-      // password: this.oldProfile.password,
-      // firstName: this.oldProfile.firstName,
-      // lastName: this.oldProfile.lastName,
-      // email: this.oldProfile.email
+  }
+
+  updateUser(_id: number) {
+    var username = (document.getElementById(_id + '_username') as HTMLInputElement).value;
+    var address = (document.getElementById(_id + '_address') as HTMLInputElement).value;
+    var firstName = (document.getElementById(_id + '_firstName') as HTMLInputElement).value;
+    var lastName = (document.getElementById(_id + '_lastName') as HTMLInputElement).value;
+    var email = (document.getElementById(_id + '_email') as HTMLInputElement).value;
+
+    this.userService.updateUser(_id, username, address, firstName, lastName, email).subscribe(
+      results => {
+        location.reload();
+      }
+    )
+  }
+
+  deleteUser(_id: number) {
+    this.userService.deleteUser(_id).subscribe(results => {
+      this.authService.logout();
+      location.reload();
     })
   }
 
   onSubmit() {
-    this.newProfile = new myUser();
+    // this.newProfile = new myUser();
 
-    this.newProfile.id = this.oldProfile.id;
-    this.newProfile.username = this.updateUserForm.value.username;
-    this.newProfile.address = this.updateUserForm.value.address;
-    this.newProfile.password = this.updateUserForm.value.password;
-    this.newProfile.firstName = this.updateUserForm.value.firstName;
-    this.newProfile.lastName = this.updateUserForm.value.lastName;
-    this.newProfile.email = this.updateUserForm.value.email;
-    this.newProfile.roles = this.oldProfile.roles;
+    // this.newProfile.id = this.oldProfile.id;
+    // this.newProfile.username = this.updateUserForm.value.username;
+    // this.newProfile.address = this.updateUserForm.value.address;
+    // this.newProfile.password = this.updateUserForm.value.password;
+    // this.newProfile.firstName = this.updateUserForm.value.firstName;
+    // this.newProfile.lastName = this.updateUserForm.value.lastName;
+    // this.newProfile.email = this.updateUserForm.value.email;
+    // this.newProfile.roles = this.oldProfile.roles;
 
-    this.userService.updateUser(this.oldProfile.id, this.newProfile);
-    console.log(this.newProfile);
-    console.log(this.userService.getSpecificUser(this.userId));
+    // this.userService.updateUser(this.oldProfile.id, this.newProfile);
+    // console.log(this.newProfile);
+    // console.log(this.userService.getSpecificUser(this.userId));
   }
-  deleteUser() {
-    this.userService.deleteUser(this.userId);
-    sessionStorage.clear();
-  }
+  // deleteUser(_id: number) {
+  //   this.userService.deleteUser(this.userId);
+  //   sessionStorage.clear();
+  // }
   logoutUser(): void {
     this.authService.logout();
     //sessionStorage.clear();

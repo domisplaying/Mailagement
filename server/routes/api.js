@@ -60,11 +60,11 @@ router.route('/stocks/:_id').delete(function (req, res) {
     });
 });
 
-//get user????
+//auth user????
 router.route('/authuser').post(function (req, res2) {
     var username = req.body.username;
     var password = req.body.password;
-    db.collection('users').findOne({ "name": username }, {
+    db.collection('users').findOne({ "username": username }, {
         password: 1, role: 1,
         _id: 0
     }, function (err, result) {
@@ -81,6 +81,17 @@ router.route('/authuser').post(function (req, res2) {
     });
 });
 
+//get user
+router.route('/users').post(function (req, res) {
+    var username = req.body.username
+    db.collection('users').findOne({"username": username}, 
+    function(err, results) {
+        if (err) throw err;
+        console.log("Results?" + results.toString());
+        res.send([results]);
+    })
+});
+
 //create user
 router.route('/reguser').post(function (req, res) {
     var username = req.body.username;
@@ -92,7 +103,7 @@ router.route('/reguser').post(function (req, res) {
     var role = req.body.role;
     bcrypt.hash(password, BCRYPT_SALT_ROUNDS, function (err, hash) {
         db.collection('users').insertOne({
-            "name": username, "password": hash,
+            "username": username, "password": hash,
             "role": role, "address": address,
             "firstName": firstName, "lastName": lastName,
             "email": email
@@ -102,6 +113,23 @@ router.route('/reguser').post(function (req, res) {
             res.send(result);
         });
     });
-})
+});
+
+// update user
+router.route('/users/:_id').put(function (req, res) {
+    db.collection('users').updateOne({ "_id": ObjectId(req.params._id) }, {
+        $set: req.body
+    }, (err, results) => {
+        res.send(results);
+    });
+});
+
+// delete user
+router.route('/users/:_id').delete(function (req, res) {
+    db.collection('users').deleteOne({ "_id": ObjectId(req.params._id) }, (err,
+        results) => {
+        res.send(results);
+    });
+});
 
 module.exports = router;
