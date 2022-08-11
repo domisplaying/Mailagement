@@ -35,7 +35,7 @@
 
 <ng-template #registration let-modal>
   <div class="modal-header">
-    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+    <button type="button" class="close" aria-label="Close" routerLink="/login" routerLinkActive="activate" (click)="modal.dismiss('Cross click')">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>

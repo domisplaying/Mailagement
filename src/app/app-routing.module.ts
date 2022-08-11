@@ -25,7 +25,8 @@ const routes: Routes = [
   {path: 'updates', component: UpdatesComponent, canActivate: [AuthGuard],
    data: {permission: {only: ["admin"]}}},
   {path: 'edit/:id', component: EditComponent},
-  {path: 'profile', component: ProfileComponent},
+  {path: 'profile', component: ProfileComponent, canActivate: [AuthGuard],
+    data: {permission: {only: ["user", "admin"]}}},
   {path: 'details/:id', component: UserDetailsComponent}
 
 ];

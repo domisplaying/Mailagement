@@ -1,5 +1,5 @@
 <div class="container-fluid loginForm">
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit(); openLogin(login); openInvalid(invalid);">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit(login, invalid);">
     <div class="title">Login</div>
     <div class="content">
       <div class="user-details">

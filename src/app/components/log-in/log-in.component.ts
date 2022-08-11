@@ -27,29 +27,18 @@ export class LogInComponent implements OnInit {
     })
   }
 
-  openLogin(content: any) {
-    if (this.loggedIn == true) {
-      this.modalService.open(content);
-    }
-  }
-
-  openInvalid(content: any) {
-    if (this.loggedIn == false) {
-      this.modalService.open(content);
-    }
-  }
-
-  onSubmit() {
+  onSubmit(login: any, invalid: any) {
     this.authService.authUser(this.loginForm.value.username, this.loginForm.value.password).subscribe(
       data => {
         this.results = data; //results declared earlier
         if (this.results[0].auth) {
           this.authService.setSecureToken(this.loginForm.value.username);
           this.authService.setUserRole(this.results[0].role);
-          this.router.navigateByUrl('/service'); //after logging in, where do I go?
+          this.modalService.open(login);
+          //this.router.navigateByUrl('/service'); //after logging in, where do I go?
         }
         else {
-          console.log("Wrong username or password");
+          this.modalService.open(invalid);
         }
       }
     )

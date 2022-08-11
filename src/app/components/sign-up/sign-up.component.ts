@@ -59,7 +59,7 @@ export class SignUpComponent implements OnInit {
     this.authService.regUser(this.signUpForm.value.username, this.signUpForm.value.password,
       this.signUpForm.value.address, this.signUpForm.value.firstName, this.signUpForm.value.lastName,
       this.signUpForm.value.email, 'user').subscribe();
-      this.router.navigateByUrl('/login');
+    //this.router.navigateByUrl('/login');
 
     this.signUpForm.reset();
 
