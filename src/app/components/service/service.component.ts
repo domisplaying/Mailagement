@@ -7,6 +7,7 @@ import { ServiceService } from 'src/app/services/service.service';
 import { mail } from 'src/app/models/mail';
 import { purchases } from 'src/app/models/purchases';
 
+
 @Component({
   selector: 'app-service',
   templateUrl: './service.component.html',
@@ -92,20 +93,36 @@ export class ServiceComponent implements OnInit {
     }
   }
   onSubmitPurchase() {
-    this.newPurchase = new purchases();
+    //mock data
+    // this.newPurchase = new purchases();
 
-    this.newPurchase.id = this.latestPurchaseId + 1;
-    this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    this.newPurchase.type = "Store";
-    this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    // this.newPurchase.id = this.latestPurchaseId + 1;
+    // this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    // this.newPurchase.type = "Store";
+    // this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    // + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    // this.newPurchase.items = this.itemsBought;
+    // this.newPurchase.quantity = this.itemsBoughtQuantity;
+    // this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
+    // this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
+    // this.newPurchase.price = this.totalPrice;
+
+    // this.serviceService.addPurchase(this.newPurchase);
+
+    var username = sessionStorage.getItem("LoggedIn")!;
+    var type = "Store";
+    var date = String(this.today.getDate()).padStart(2, '0') + "/" 
     + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
-    this.newPurchase.items = this.itemsBought;
-    this.newPurchase.quantity = this.itemsBoughtQuantity;
-    this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
-    this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
-    this.newPurchase.price = this.totalPrice;
-
-    this.serviceService.addPurchase(this.newPurchase);
+    var items = this.itemsBought;
+    var quantity = this.itemsBoughtQuantity;
+    var receiverName = this.purchaseForm.value.receiverName;
+    var receiverAddress = this.purchaseForm.value.receiverAddress;
+    var price = this.totalPrice;
+    this.serviceService.insertPurchase(username, type, date, items, quantity, receiverName, receiverAddress, price).subscribe(
+      results => {
+        location.reload();
+      }
+    )
     this.purchaseForm.reset();
 
     console.log(this.availableStock);
@@ -134,6 +151,21 @@ export class ServiceComponent implements OnInit {
     this.newMail.price = 5;
 
     this.serviceService.addMail(this.newMail);
+
+    var username = sessionStorage.getItem("LoggedIn")!;
+    var type = "Mail";
+    var date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    var receiverName = this.sendMailForm.value.receiverNameMail;
+    var receiverAddress = this.sendMailForm.value.receiverAddressMail;
+    var senderName = this.sendMailForm.value.senderNameMail;
+    var senderAddress = this.sendMailForm.value.senderAddressMail;
+    var price = 5
+    this.serviceService.insertMail(username, type, date, receiverName, receiverAddress, senderName, senderAddress, price).subscribe(
+      results => {
+        location.reload();
+      }
+    )
     this.sendMailForm.reset();
 
     console.log(this.serviceService.getMail());

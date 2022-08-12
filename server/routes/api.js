@@ -132,4 +132,22 @@ router.route('/users/:_id').delete(function (req, res) {
     });
 });
 
+//get history
+router.route('/services').get(function (req, res) {
+    db.collection('services').find().toArray(function (err, results) {
+        if (err) return console.log(err);
+        console.log(results);
+        res.send(results);
+    });
+});
+
+// add service
+router.route('/services').post(function (req, res) {
+    db.collection('services').insertOne(req.body, (err, results) => {
+        if (err) return console.log(err);
+        console.log('saved to database');
+        res.send(results);
+    });
+});
+
 module.exports = router;

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { mail } from '../models/mail';
 import { purchases } from '../models/purchases';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -105,7 +106,22 @@ export class ServiceService {
     }
   ]
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
+
+  url: string = "http://localhost:3000/api/services";
+
+  insertMail(username: string, type: string, date: string, receiverName: string, receiverAddress: string,
+    senderName: string, senderAddress: string, price: number) {
+      return this.http.post<any[]>(this.url, { "username": username, "type": type, "date": date,
+        "receiverName": receiverName, "receiverAddress": receiverAddress, "senderName": senderName,
+        "senderAddress": senderAddress, "price": price});
+  }
+
+  insertPurchase(username: string, type: string, date: string, items: Array<string>, 
+    quantity: Array<number>, receiverName: string, receiverAddress: string, price: number) {
+      return this.http.post<any[]>(this.url, { "username": username, "type": type, "date": date,
+        "items": items, "quantity": quantity, "receiverName": receiverName, "receiverAddress": receiverAddress, "price": price });
+    }
 
   getMail(): mail[] {
     return this.listOfMail;
