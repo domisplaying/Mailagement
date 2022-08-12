@@ -9,12 +9,18 @@ import { myUser } from 'src/app/models/myUser';
   styleUrls: ['./users.component.css']
 })
 export class UsersComponent implements OnInit {
-  listOfUsers: myUser[] = [];
+  //listOfUsers: myUser[] = [];
+  allUsers: any = [];
 
-  constructor(private modalService: NgbModal, private userService: UserService) { }
+  constructor(private modalService: NgbModal, private userService: UserService) {
+    this.userService.getAllUsers().subscribe(allUsers => {
+      this.allUsers = allUsers;
+    })
+   }
 
   ngOnInit(): void {
-    this.listOfUsers = this.userService.getUsers();
+
+    //this.listOfUsers = this.userService.getUsers();
   }
 
 }

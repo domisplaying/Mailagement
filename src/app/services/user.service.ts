@@ -54,6 +54,10 @@ export class UserService {
     });
   }
 
+  getAllUsers() {
+    return this.http.get<any[]>(this.url);
+  }
+
   updateUser(_id: number, username: string, address: string, firstName: string, lastName: string, email: string) {
     return this.http.put<any[]>(this.url + "/" + _id, {
       'username': username, 'address': address, 'firstName': firstName, 'lastName': lastName, 'email': email

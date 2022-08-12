@@ -1,36 +1,40 @@
 <div class="container-fluid">
-    <div class="title">History of {{ profile.username }}</div>
+    <div class="title">History of {{ this.username }}</div>
     <button class="changeButton" (click)="changeRole(); open(role);">Change role</button>
-    <button class="deleteButton" (click)="deleteUser(); open(delete);">Delete User</button>
+    <button class="deleteButton" (click)="deleteUser(this.profile[0]._id); open(delete);">Delete User</button>
     <div class="info-details">
-        <div class="info-box">
-            <div class="container-fluid info" *ngFor="let item of userMailInfo">
-                <div class="info-item">
-                    <p>Type: {{ item.type }}</p>
-                    <p>Date: {{ item.date }}</p>
-                    <p>Sent to: {{ item.receiverName }}</p>
-                    <p>Address: {{ item.receiverAddress }}</p>
-                    <p>From: {{ item.senderName }}</p>
-                    <p>Address: {{ item.senderAddress }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="info-box">
-            <div class="container-fluid info" *ngFor="let item of userPurchaseInfo">
-                <div class="info-item">
-                    <p>Type: {{ item.type }}</p>
-                    <p>Date: {{ item.date }} </p>
-                    <div *ngFor="let number of item.items; index as i">
-                        <p>Item {{ i + 1 }}: {{ number }}</p>
-                    </div>
-                    <div *ngFor="let number of item.quantity; index as i">
-                        <p>Quantity of item {{ i + 1 }}: {{ number }}</p>
-                    </div>
-                    <p>Sent to: {{ item.receiverName }}</p>
-                    <p>Address: {{ item.receiverAddress }}</p>
-                </div>
-            </div>
-        </div>
+      <div *ngIf="historyMail[0].type != null">
+        <div class="info-box" *ngFor="let item of historyMail">
+          <div class="container-fluid info">
+              <div class="info-item">
+                  <p>Type: {{ item.type }}</p>
+                  <p>Date: {{ item.date }}</p>
+                  <p>Sent to: {{ item.receiverName }}</p>
+                  <p>Address: {{ item.receiverAddress }}</p>
+                  <p>From: {{ item.senderName }}</p>
+                  <p>Address: {{ item.senderAddress }}</p>
+              </div>
+          </div>
+      </div>
+      </div>
+      <div *ngIf="historyPurchase[0].type != null">
+        <div class="info-box" *ngFor="let item of historyPurchase">
+          <div class="container-fluid info">
+              <div class="info-item">
+                  <p>Type: {{ item.type }}</p>
+                  <p>Date: {{ item.date }} </p>
+                  <div *ngFor="let number of item.items; index as i">
+                      <p>Item {{ i + 1 }}: {{ number }}</p>
+                  </div>
+                  <div *ngFor="let number of item.quantity; index as i">
+                      <p>Quantity of item {{ i + 1 }}: {{ number }}</p>
+                  </div>
+                  <p>Sent to: {{ item.receiverName }}</p>
+                  <p>Address: {{ item.receiverAddress }}</p>
+              </div>
+          </div>
+      </div>
+      </div>
     </div>
 </div>
 

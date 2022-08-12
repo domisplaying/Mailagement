@@ -1,14 +1,14 @@
 <div class="container-fluid users">
     <div class="title">Users</div>
-    <div class="info-details" *ngFor="let item of listOfUsers">
-        <div class="info-box" [routerLink]="['/details', item.id]">
+    <div class="info-details" *ngFor="let item of allUsers">
+        <div class="info-box" [routerLink]="['/details', item.username]">
             <div class="container-fluid info">
                 <div class="info-item">
                     <p>Username: {{ item.username }}</p>
                     <p>Address: {{ item.address }}</p>
                     <p>Name: {{ item.firstName }} {{ item.lastName }}</p>
                     <p>Email: {{ item.email }}</p>
-                    <p>Role: {{ item.roles }}</p>
+                    <p>Role: {{ item.role }}</p>
                 </div>
             </div>
         </div>

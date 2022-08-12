@@ -6,6 +6,7 @@ import { ServiceService } from 'src/app/services/service.service';
 import { mail } from 'src/app/models/mail';
 import { purchases } from 'src/app/models/purchases';
 import { myUser } from 'src/app/models/myUser';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-details',
@@ -13,32 +14,59 @@ import { myUser } from 'src/app/models/myUser';
   styleUrls: ['./user-details.component.css']
 })
 export class UserDetailsComponent implements OnInit {
-  id!: number;
+  username!: string;
   loggedInUser!: number
   userMailInfo!: mail[];
   userPurchaseInfo!: purchases[];
-  profile!: myUser;
+  //profile!: myUser;
+  profile: any = {};
 
-  constructor(private modalService: NgbModal, private route: ActivatedRoute, private userService: UserService, private serviceService: ServiceService) { }
+  historyMail: any = [];
+  historyPurchase: any = [];
+
+  constructor(private modalService: NgbModal, private route: ActivatedRoute, private userService: UserService, 
+    private serviceService: ServiceService, private router: Router) {
+    this.route.params.subscribe(params => {
+      this.username = params['id'];
+      console.log(this.username);
+      this.serviceService.getHistory(this.username, "Mail").subscribe(
+        historyMail => {
+          this.historyMail = historyMail;
+          console.log("Just checkin" + this.historyMail.toString());
+        });
+      this.serviceService.getHistory(this.username, "Store").subscribe(
+        historyPurchase => {
+          this.historyPurchase = historyPurchase;
+          console.log("Just checkin" + this.historyMail.toString());
+        });
+      this.userService.getProfile(this.username).subscribe(profile => {
+        this.profile = profile;
+        console.log(this.profile);
+      })
+    })
+   }
 
   ngOnInit(): void {
     this.loggedInUser = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    this.route.params.subscribe(params => {
-      this.id = +params['id'];
-      console.log(this.id);
-    })
-    this.userMailInfo = this.serviceService.getUserMail(this.id);
-    this.userPurchaseInfo = this.serviceService.getUserPurchases(this.id);
-    this.profile = this.userService.getSpecificUser(this.id);
+    // this.route.params.subscribe(params => {
+    //   this.username = params['id'];
+    //   console.log(this.username);
+    // })
+    // this.userMailInfo = this.serviceService.getUserMail(this.id);
+    // this.userPurchaseInfo = this.serviceService.getUserPurchases(this.id);
+    // this.profile = this.userService.getSpecificUser(this.id);
   }
-  deleteUser() {
-    this.userService.deleteUser(this.id);
-    if (this.loggedInUser == this.id) { //if user deletes his own account
-      sessionStorage.clear();
-    }
+  deleteUser(_id: number) {
+    this.userService.deleteUser(_id).subscribe(results => {
+      //this.authService.logout();
+    })
+  //   this.userService.deleteUser(this.id);
+  //   if (this.loggedInUser == this.id) { //if user deletes his own account
+  //     sessionStorage.clear();
+  //   }
   }
   changeRole() {
-    this.userService.changeRole(this.id);
+  //   this.userService.changeRole(this.id);
   }
   open(item: any) {
     this.modalService.open(item);

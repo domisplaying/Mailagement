@@ -25,8 +25,8 @@ export class HistoryComponent implements OnInit {
       historyPurchase => {
         this.historyPurchase = historyPurchase;
         console.log("Just checkin" + this.historyMail.toString());
-      }
-    )
+      });
+    
    }
 
   ngOnInit(): void {

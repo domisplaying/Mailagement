@@ -81,6 +81,15 @@ router.route('/authuser').post(function (req, res2) {
     });
 });
 
+//get all users
+router.route('/users').get(function (req, res) {
+    db.collection('users').find().toArray(function (err, results) {
+        if (err) return console.log(err);
+        console.log(results);
+        res.send(results);
+    });
+});
+
 //get user
 router.route('/users').post(function (req, res) {
     var username = req.body.username
@@ -139,7 +148,6 @@ router.route('/history').post(function (req, res) {
     db.collection('services').findOne({"username": username, "type": type}, 
     function(err, results) {
         if (err) throw err;
-        console.log("Results?" + results.toString());
         res.send([results]);
     })
 });
