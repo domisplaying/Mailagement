@@ -109,6 +109,7 @@ export class ServiceService {
   constructor(private http: HttpClient) { }
 
   url: string = "http://localhost:3000/api/services";
+  urlHistory: string = "http://localhost:3000/api/history";
 
   insertMail(username: string, type: string, date: string, receiverName: string, receiverAddress: string,
     senderName: string, senderAddress: string, price: number) {
@@ -121,7 +122,16 @@ export class ServiceService {
     quantity: Array<number>, receiverName: string, receiverAddress: string, price: number) {
       return this.http.post<any[]>(this.url, { "username": username, "type": type, "date": date,
         "items": items, "quantity": quantity, "receiverName": receiverName, "receiverAddress": receiverAddress, "price": price });
-    }
+  }
+
+  getHistory(username: string, type: string) {
+    return this.http.post<any[]>(this.urlHistory, {
+      'username': username,
+      'type': type
+    });
+  }
+  
+  //mock data
 
   getMail(): mail[] {
     return this.listOfMail;

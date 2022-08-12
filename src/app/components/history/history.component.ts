@@ -12,13 +12,27 @@ export class HistoryComponent implements OnInit {
   userMailInfo!: mail[];
   userPurchaseInfo!: purchases[];
   currentUserId!: number;
+  historyMail: any = [];
+  historyPurchase: any = [];
 
-  constructor(private serviceService: ServiceService) { }
+  constructor(private serviceService: ServiceService) {
+    this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Mail").subscribe(
+      historyMail => {
+        this.historyMail = historyMail;
+        console.log("Just checkin" + this.historyMail.toString());
+      });
+    this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Store").subscribe(
+      historyPurchase => {
+        this.historyPurchase = historyPurchase;
+        console.log("Just checkin" + this.historyMail.toString());
+      }
+    )
+   }
 
   ngOnInit(): void {
-    this.currentUserId = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    this.userMailInfo = this.serviceService.getUserMail(this.currentUserId);
-    this.userPurchaseInfo = this.serviceService.getUserPurchases(this.currentUserId);
+    // this.currentUserId = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    // this.userMailInfo = this.serviceService.getUserMail(this.currentUserId);
+    // this.userPurchaseInfo = this.serviceService.getUserPurchases(this.currentUserId);
   }
 
 }

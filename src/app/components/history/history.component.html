@@ -2,7 +2,7 @@
     <div class="title">History</div>
     <div class="info-details">
         <div class="info-box">
-            <div class="container-fluid info" *ngFor="let item of userMailInfo">
+            <div class="container-fluid info" *ngFor="let item of historyMail">
                 <div class="info-item">
                     <p>Type: {{ item.type }}</p>
                     <p>Date: {{ item.date }}</p>
@@ -14,7 +14,7 @@
             </div>
         </div>
         <div class="info-box">
-            <div class="container-fluid info" *ngFor="let item of userPurchaseInfo">
+            <div class="container-fluid info" *ngFor="let item of historyPurchase">
                 <div class="info-item">
                     <p>Type: {{ item.type }}</p>
                     <p>Date: {{ item.date }} </p>

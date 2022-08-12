@@ -17,7 +17,6 @@ export class ProfileComponent implements OnInit {
   oldProfile!: myUser;
   userId!: number;
   profile: any = {};
-  private sub: any;
 
   constructor(private fb: FormBuilder, private userService: UserService,
     private modalService: NgbModal, private authService: AuthService, private router: Router) {
