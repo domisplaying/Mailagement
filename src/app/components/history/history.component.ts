@@ -19,12 +19,12 @@ export class HistoryComponent implements OnInit {
     this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Mail").subscribe(
       historyMail => {
         this.historyMail = historyMail;
-        console.log("Just checkin" + this.historyMail.toString());
+        console.log(this.historyMail);
       });
     this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Store").subscribe(
       historyPurchase => {
         this.historyPurchase = historyPurchase;
-        console.log("Just checkin" + this.historyMail.toString());
+        console.log(this.historyPurchase);
       });
     
    }

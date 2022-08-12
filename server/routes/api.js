@@ -52,6 +52,15 @@ router.route('/stocks/:_id').put(function (req, res) {
     });
 });
 
+// update stock quantity
+router.route('/quantity/:_id').put(function (req, res) {
+    db.collection('stocks').updateOne({ "_id": ObjectId(req.params._id) }, {
+        $set: req.body
+    }, (err, results) => {
+        res.send(results);
+    });
+});
+
 // delete stock
 router.route('/stocks/:_id').delete(function (req, res) {
     db.collection('stocks').deleteOne({ "_id": ObjectId(req.params._id) }, (err,
@@ -154,10 +163,10 @@ router.route('/users/:_id').delete(function (req, res) {
 router.route('/history').post(function (req, res) {
     var username = req.body.username
     var type = req.body.type
-    db.collection('services').findOne({"username": username, "type": type}, 
-    function(err, results) {
-        if (err) throw err;
-        res.send([results]);
+    db.collection('services').find({"username": username, "type": type}).toArray(function (err, results) {
+        if (err) return console.log(err)
+        console.log(results);
+        res.send(results);
     })
 });
 

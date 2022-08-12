@@ -15,7 +15,7 @@ import { purchases } from 'src/app/models/purchases';
 })
 export class ServiceComponent implements OnInit {
   totalPrice: number = 0;
-  availableStock!: inStock[];
+  availableStock!: any;
   sendMailForm!: FormGroup;
   purchaseForm!: FormGroup;
   newMail!: mail;
@@ -29,12 +29,17 @@ export class ServiceComponent implements OnInit {
   latestPurchaseId!: number;
 
   constructor(private fb: FormBuilder,
-    private modalService: NgbModal, private stockService: StockService, private serviceService: ServiceService) { }
+    private modalService: NgbModal, private stockService: StockService, private serviceService: ServiceService) {
+      this.stockService.getAllStock().subscribe(stocks => {
+        this.availableStock = stocks;
+      })
+     }
 
   ngOnInit(): void {
     this.latestMailId = this.serviceService.getLatestMailId();
     this.latestPurchaseId = this.serviceService.getLatestPurchaseId();
-    this.availableStock = this.stockService.getStock();
+    this.availableStock = this.stockService
+    //this.availableStock = this.stockService.getStock();
     this.sendMailForm = this.fb.group({
       id: 0,
       userId: 0,
@@ -62,7 +67,6 @@ export class ServiceComponent implements OnInit {
   upQuantity(item: any) {
     if (item.cart < item.quantity) { //items purchased cannot be more than the amount in stock
       item.cart++
-      item.quantity = item.quantity - 1
       this.totalPrice += item.price
       if (item.cart == 1) {
         this.itemsBought.push(item.name);
@@ -77,7 +81,6 @@ export class ServiceComponent implements OnInit {
   downQuantity(item: any) {
     if (item.cart > 0) { //items purchased cannot be below 0
       item.cart--
-      item.quantity = item.quantity + 1
       this.totalPrice -= item.price
       if (item.cart != 0) {
         this.itemIndex = this.itemsBought.indexOf(item.name);
@@ -120,20 +123,24 @@ export class ServiceComponent implements OnInit {
     var price = this.totalPrice;
     this.serviceService.insertPurchase(username, type, date, items, quantity, receiverName, receiverAddress, price).subscribe(
       results => {
-        location.reload();
+        //location.reload();
       }
     )
     this.purchaseForm.reset();
 
     console.log(this.availableStock);
     for (let i = 0; i < this.availableStock.length; i++) { //clear the cart
+      this.availableStock[i].quantity = this.availableStock[i].quantity - this.availableStock[i].cart
+      this.stockService.updateQuantity(this.availableStock[0]._id, this.availableStock[0].quantity).subscribe(
+        results => {
+          console.log("WOrks???")
+        }
+      )
+      console.log(this.availableStock);
       this.availableStock[i].cart = 0
     }
 
     this.totalPrice = 0;
-
-    console.log(this.serviceService.getPurchases());
-    console.log(this.newPurchase);
   }
   //send mail
   onSubmitMail() {
