@@ -66,7 +66,21 @@ export class UserDetailsComponent implements OnInit {
   //   }
   }
   changeRole() {
-  //   this.userService.changeRole(this.id);
+    if (this.profile[0].role == "user") {
+      console.log("Worked")
+      this.userService.updateRole(this.profile[0]._id, "admin").subscribe(
+        results => {
+          console.log("Role changed to admin")
+        }
+      )
+    }
+    else {
+      this.userService.updateRole(this.profile[0]._id, "user").subscribe(
+        results => {
+          console.log("Role changed to user")
+        }
+      )
+    }
   }
   open(item: any) {
     this.modalService.open(item);

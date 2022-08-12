@@ -133,6 +133,15 @@ router.route('/users/:_id').put(function (req, res) {
     });
 });
 
+// update role of user
+router.route('/roles/:_id').put(function (req, res) {
+    db.collection('users').updateOne({ "_id": ObjectId(req.params._id) }, {
+        $set: req.body
+    }, (err, results) => {
+        res.send(results);
+    });
+});
+
 // delete user
 router.route('/users/:_id').delete(function (req, res) {
     db.collection('users').deleteOne({ "_id": ObjectId(req.params._id) }, (err,

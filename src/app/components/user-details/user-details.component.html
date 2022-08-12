@@ -4,8 +4,8 @@
     <button class="deleteButton" (click)="deleteUser(this.profile[0]._id); open(delete);">Delete User</button>
     <div class="info-details">
       <div *ngIf="historyMail[0].type != null">
-        <div class="info-box" *ngFor="let item of historyMail">
-          <div class="container-fluid info">
+        <div class="info-box">
+          <div class="container-fluid info" *ngFor="let item of historyMail">
               <div class="info-item">
                   <p>Type: {{ item.type }}</p>
                   <p>Date: {{ item.date }}</p>
@@ -18,8 +18,8 @@
       </div>
       </div>
       <div *ngIf="historyPurchase[0].type != null">
-        <div class="info-box" *ngFor="let item of historyPurchase">
-          <div class="container-fluid info">
+        <div class="info-box">
+          <div class="container-fluid info" *ngFor="let item of historyPurchase">
               <div class="info-item">
                   <p>Type: {{ item.type }}</p>
                   <p>Date: {{ item.date }} </p>

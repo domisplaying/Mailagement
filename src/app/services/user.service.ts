@@ -47,6 +47,7 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
   url: string = "http://localhost:3000/api/users";
+  urlRoles: string = "http://localhost:3000/api/roles";
 
   getProfile(username: string) {
     return this.http.post<any[]>(this.url, {
@@ -61,6 +62,12 @@ export class UserService {
   updateUser(_id: number, username: string, address: string, firstName: string, lastName: string, email: string) {
     return this.http.put<any[]>(this.url + "/" + _id, {
       'username': username, 'address': address, 'firstName': firstName, 'lastName': lastName, 'email': email
+    });
+  }
+
+  updateRole(_id: number, role: string) {
+    return this.http.put<any[]>(this.urlRoles + "/" + _id, {
+      'role': role
     });
   }
 
