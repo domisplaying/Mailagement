@@ -14,15 +14,17 @@ import { Router } from '@angular/router';
 })
 export class SignUpComponent implements OnInit {
   signUpForm!: FormGroup;
-  newUser!: myUser;
-  latestUserId!: number;
+  //mock data
+  // newUser!: myUser;
+  // latestUserId!: number;
 
   constructor(private fb: FormBuilder, private userService: UserService,
     private modalService: NgbModal, private authService: AuthService,
     private router: Router) { }
 
   ngOnInit(): void {
-    this.latestUserId = this.userService.getLatestUserId();
+    //mock data
+    //this.latestUserId = this.userService.getLatestUserId();
 
     this.signUpForm = this.fb.group({
       username: ['', Validators.required],
@@ -43,6 +45,13 @@ export class SignUpComponent implements OnInit {
   }
 
   onSubmit() {
+    this.authService.regUser(this.signUpForm.value.username, this.signUpForm.get('pwSet.password')?.value,
+      this.signUpForm.value.address, this.signUpForm.value.firstName, this.signUpForm.value.lastName,
+      this.signUpForm.value.email, 'user').subscribe();
+    //this.router.navigateByUrl('/login');
+
+    this.signUpForm.reset();
+
     //mock data
     // this.newUser = new myUser();
 
@@ -56,14 +65,6 @@ export class SignUpComponent implements OnInit {
     // this.newUser.roles = "user";
 
     // this.userService.addUser(this.newUser);
-
-    this.authService.regUser(this.signUpForm.value.username, this.signUpForm.get('pwSet.password')?.value,
-      this.signUpForm.value.address, this.signUpForm.value.firstName, this.signUpForm.value.lastName,
-      this.signUpForm.value.email, 'user').subscribe();
-    //this.router.navigateByUrl('/login');
-
-    this.signUpForm.reset();
-
     // console.log(this.userService.getUsers());
     // console.log(this.newUser);
   }

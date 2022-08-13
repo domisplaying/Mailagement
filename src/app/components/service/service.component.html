@@ -74,14 +74,14 @@
             <div class="user-details">
                 <div class="input-box">
                     <p class="title">Your details</p>
-                    <span class="details">Sender's name</span>
+                    <span class="details">Receiver's name</span>
                     <input type="text" formControlName="receiverName" id="receiverName" placeholder="Your name">
                     <div *ngIf="purchaseForm.invalid">
                         <p class="errorText" *ngIf="purchaseForm.controls.receiverName.dirty && purchaseForm.controls.receiverName.hasError('required')">
                             * Please provide a Name
                         </p>
                     </div>
-                    <span class="details">Sender's address</span>
+                    <span class="details">Receiver's address</span>
                     <input type="text" formControlName="receiverAddress" id="receiverAddress"
                         placeholder="Your address">
                     <div *ngIf="purchaseForm.invalid">

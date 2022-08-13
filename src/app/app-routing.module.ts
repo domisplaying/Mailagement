@@ -8,7 +8,6 @@ import { HistoryComponent } from './components/history/history.component';
 import { UsersComponent } from './components/users/users.component';
 import { ServiceComponent } from './components/service/service.component';
 import { UpdatesComponent } from './components/updates/updates.component';
-import { EditComponent } from './components/edit/edit.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
 
@@ -24,7 +23,6 @@ const routes: Routes = [
     data: {permission: {only: ["admin"]}}},
   {path: 'updates', component: UpdatesComponent, canActivate: [AuthGuard],
    data: {permission: {only: ["admin"]}}},
-  {path: 'edit/:id', component: EditComponent},
   {path: 'profile', component: ProfileComponent, canActivate: [AuthGuard],
     data: {permission: {only: ["user", "admin"]}}},
   {path: 'details/:id', component: UserDetailsComponent}

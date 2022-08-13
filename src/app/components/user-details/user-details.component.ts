@@ -15,39 +15,36 @@ import { Router } from '@angular/router';
 })
 export class UserDetailsComponent implements OnInit {
   username!: string;
-  loggedInUser!: number
-  userMailInfo!: mail[];
-  userPurchaseInfo!: purchases[];
-  //profile!: myUser;
   profile: any = {};
-
   historyMail: any = [];
   historyPurchase: any = [];
+  //mock data
+  //profile!: myUser;
+  // loggedInUser!: number
+  // userMailInfo!: mail[];
+  // userPurchaseInfo!: purchases[];
 
   constructor(private modalService: NgbModal, private route: ActivatedRoute, private userService: UserService, 
     private serviceService: ServiceService, private router: Router) {
     this.route.params.subscribe(params => {
       this.username = params['id'];
-      console.log(this.username);
       this.serviceService.getHistory(this.username, "Mail").subscribe(
         historyMail => {
           this.historyMail = historyMail;
-          console.log("Just checkin" + this.historyMail.toString());
         });
       this.serviceService.getHistory(this.username, "Store").subscribe(
         historyPurchase => {
           this.historyPurchase = historyPurchase;
-          console.log("Just checkin" + this.historyMail.toString());
         });
       this.userService.getProfile(this.username).subscribe(profile => {
         this.profile = profile;
-        console.log(this.profile);
       })
     })
    }
 
   ngOnInit(): void {
-    this.loggedInUser = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    //mock data
+    // this.loggedInUser = parseInt(sessionStorage.getItem("LoggedInUser")!);
     // this.route.params.subscribe(params => {
     //   this.username = params['id'];
     //   console.log(this.username);
@@ -67,17 +64,14 @@ export class UserDetailsComponent implements OnInit {
   }
   changeRole() {
     if (this.profile[0].role == "user") {
-      console.log("Worked")
       this.userService.updateRole(this.profile[0]._id, "admin").subscribe(
         results => {
-          console.log("Role changed to admin")
         }
       )
     }
     else {
       this.userService.updateRole(this.profile[0]._id, "user").subscribe(
         results => {
-          console.log("Role changed to user")
         }
       )
     }

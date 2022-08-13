@@ -14,10 +14,10 @@ export class UpdatesComponent implements OnInit {
   stocks: any = [];
 
   //mock data
-  availableStock!: inStock[];
-  newStock!: inStock;
-  chosenStock!: inStock;
-  latestStockId!: number;
+  // availableStock!: inStock[];
+  // newStock!: inStock;
+  // chosenStock!: inStock;
+  // latestStockId!: number;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService) {
@@ -28,14 +28,8 @@ export class UpdatesComponent implements OnInit {
 
   ngOnInit(): void {
     // this.availableStock = this.stockService.getStock();
-    // console.log(this.availableStock[0]);
-    // console.log(this.availableStock[1]);
-    // console.log(this.availableStock[2]);
-    // console.log(this.availableStock.length);
-    // console.log(this.availableStock);
     // this.latestStockId = this.stockService.getLatestStockId();
     this.addStockForm = this.fb.group({
-      id: 0,
       name: ["", Validators.required],
       quantity: [null, [Validators.required, Validators.min(1)]],
       price: [null, [Validators.required, Validators.min(1)]],
@@ -53,7 +47,6 @@ export class UpdatesComponent implements OnInit {
 
     //mock data
     // this.newStock = new inStock();
-
     // this.newStock.id = this.latestStockId + 1;
     // this.newStock.name = this.addStockForm.value.name;
     // this.newStock.quantity = this.addStockForm.value.quantity;
@@ -63,9 +56,6 @@ export class UpdatesComponent implements OnInit {
 
     // this.stockService.addStock(this.newStock);
     // this.addStockForm.reset();
-
-    // console.log(this.stockService.getStock());
-    // console.log(this.newStock);
   }
   open(content: any) {
     this.modalService.open(content);

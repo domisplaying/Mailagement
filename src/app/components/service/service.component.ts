@@ -18,15 +18,15 @@ export class ServiceComponent implements OnInit {
   availableStock!: any;
   sendMailForm!: FormGroup;
   purchaseForm!: FormGroup;
-  newMail!: mail;
-  newPurchase!: purchases
-  physicalMail: boolean = true;
+  physicalMail: boolean = true; //for changing between Send Mail and Online Store
   today: any = new Date();
   itemsBought: Array<string> = [];
   itemsBoughtQuantity: Array<number> = [];
   itemIndex!: number;
-  latestMailId!: number;
-  latestPurchaseId!: number;
+  // newMail!: mail;
+  // newPurchase!: purchases
+  // latestMailId!: number;
+  // latestPurchaseId!: number;
 
   constructor(private fb: FormBuilder,
     private modalService: NgbModal, private stockService: StockService, private serviceService: ServiceService) {
@@ -36,13 +36,16 @@ export class ServiceComponent implements OnInit {
      }
 
   ngOnInit(): void {
-    this.latestMailId = this.serviceService.getLatestMailId();
-    this.latestPurchaseId = this.serviceService.getLatestPurchaseId();
-    this.availableStock = this.stockService
+    //mock data
+    // this.latestMailId = this.serviceService.getLatestMailId();
+    // this.latestPurchaseId = this.serviceService.getLatestPurchaseId();
     //this.availableStock = this.stockService.getStock();
+
+    this.availableStock = this.stockService
     this.sendMailForm = this.fb.group({
-      id: 0,
-      userId: 0,
+      //mock data
+      // id: 0,
+      // userId: 0,
       type: "",
       date: "",
       senderNameMail: ["", Validators.required],
@@ -51,9 +54,11 @@ export class ServiceComponent implements OnInit {
       receiverAddressMail: ["", Validators.required],
       price: 0
     })
+
     this.purchaseForm = this.fb.group({
-      id: 0,
-      userId: 0,
+      //mock data
+      // id: 0,
+      // userId: 0,
       type: "",
       date: "",
       items: [],
@@ -74,8 +79,6 @@ export class ServiceComponent implements OnInit {
       }
       this.itemIndex = this.itemsBought.indexOf(item.name); //since indexes of itemBought and itemBoughtQuantity are the same
       this.itemsBoughtQuantity[this.itemIndex] = item.cart; //can be used to update the itemBoughtQuantity
-      console.log(this.itemsBought);
-      console.log(this.itemsBoughtQuantity);
     }
   }
   downQuantity(item: any) {
@@ -91,27 +94,9 @@ export class ServiceComponent implements OnInit {
         this.itemsBought.splice(this.itemIndex, 1); //remove the item
         this.itemsBoughtQuantity.splice(this.itemIndex, 1);
       }
-      console.log(this.itemsBought);
-      console.log(this.itemsBoughtQuantity);
     }
   }
   onSubmitPurchase() {
-    //mock data
-    // this.newPurchase = new purchases();
-
-    // this.newPurchase.id = this.latestPurchaseId + 1;
-    // this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    // this.newPurchase.type = "Store";
-    // this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
-    // + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
-    // this.newPurchase.items = this.itemsBought;
-    // this.newPurchase.quantity = this.itemsBoughtQuantity;
-    // this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
-    // this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
-    // this.newPurchase.price = this.totalPrice;
-
-    // this.serviceService.addPurchase(this.newPurchase);
-
     var username = sessionStorage.getItem("LoggedIn")!;
     var type = "Store";
     var date = String(this.today.getDate()).padStart(2, '0') + "/" 
@@ -128,37 +113,35 @@ export class ServiceComponent implements OnInit {
     )
     this.purchaseForm.reset();
 
-    console.log(this.availableStock);
-    for (let i = 0; i < this.availableStock.length; i++) { //clear the cart
+    for (let i = 0; i < this.availableStock.length; i++) { //update stock quantity
       this.availableStock[i].quantity = this.availableStock[i].quantity - this.availableStock[i].cart
       this.stockService.updateQuantity(this.availableStock[0]._id, this.availableStock[0].quantity).subscribe(
         results => {
-          console.log("WOrks???")
         }
       )
-      console.log(this.availableStock);
-      this.availableStock[i].cart = 0
+        this.availableStock[i].cart = 0 //clear the cart
     }
 
     this.totalPrice = 0;
+
+    //mock data
+    // this.newPurchase = new purchases();
+
+    // this.newPurchase.id = this.latestPurchaseId + 1;
+    // this.newPurchase.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    // this.newPurchase.type = "Store";
+    // this.newPurchase.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    // + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    // this.newPurchase.items = this.itemsBought;
+    // this.newPurchase.quantity = this.itemsBoughtQuantity;
+    // this.newPurchase.receiverName = this.purchaseForm.value.receiverName;
+    // this.newPurchase.receiverAddress = this.purchaseForm.value.receiverAddress;
+    // this.newPurchase.price = this.totalPrice;
+
+    // this.serviceService.addPurchase(this.newPurchase);
   }
   //send mail
   onSubmitMail() {
-    this.newMail = new mail();
-
-    this.newMail.id = this.latestMailId + 1;
-    this.newMail.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
-    this.newMail.type = "Mail";
-    this.newMail.date = String(this.today.getDate()).padStart(2, '0') + "/" 
-    + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
-    this.newMail.receiverName = this.sendMailForm.value.receiverNameMail;
-    this.newMail.receiverAddress = this.sendMailForm.value.receiverAddressMail;
-    this.newMail.senderName = this.sendMailForm.value.senderNameMail;
-    this.newMail.senderAddress = this.sendMailForm.value.senderAddressMail;
-    this.newMail.price = 5;
-
-    this.serviceService.addMail(this.newMail);
-
     var username = sessionStorage.getItem("LoggedIn")!;
     var type = "Mail";
     var date = String(this.today.getDate()).padStart(2, '0') + "/" 
@@ -175,13 +158,26 @@ export class ServiceComponent implements OnInit {
     )
     this.sendMailForm.reset();
 
-    console.log(this.serviceService.getMail());
-    console.log(this.newMail);
+    // mock data
+    // this.newMail = new mail();
+
+    // this.newMail.id = this.latestMailId + 1;
+    // this.newMail.userId = parseInt(sessionStorage.getItem("LoggedInUser")!);
+    // this.newMail.type = "Mail";
+    // this.newMail.date = String(this.today.getDate()).padStart(2, '0') + "/" 
+    // + String(this.today.getMonth() + 1).padStart(2, '0') + "/" + this.today.getFullYear();
+    // this.newMail.receiverName = this.sendMailForm.value.receiverNameMail;
+    // this.newMail.receiverAddress = this.sendMailForm.value.receiverAddressMail;
+    // this.newMail.senderName = this.sendMailForm.value.senderNameMail;
+    // this.newMail.senderAddress = this.sendMailForm.value.senderAddressMail;
+    // this.newMail.price = 5;
+
+    // this.serviceService.addMail(this.newMail);
   }
-  uploadMail() {
+  uploadMail() { //change to Send Mail screen
     this.physicalMail = false;
   }
-  sendMail() {
+  sendMail() { //change to Online Store screen
     this.physicalMail = true;
     location.reload();
   }

@@ -9,22 +9,22 @@ import { purchases } from 'src/app/models/purchases';
   styleUrls: ['./history.component.css']
 })
 export class HistoryComponent implements OnInit {
-  userMailInfo!: mail[];
-  userPurchaseInfo!: purchases[];
-  currentUserId!: number;
   historyMail: any = [];
   historyPurchase: any = [];
+
+  //mock data
+  // userMailInfo!: mail[];
+  // userPurchaseInfo!: purchases[];
+  // currentUserId!: number;
 
   constructor(private serviceService: ServiceService) {
     this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Mail").subscribe(
       historyMail => {
         this.historyMail = historyMail;
-        console.log(this.historyMail);
       });
     this.serviceService.getHistory(sessionStorage.getItem("LoggedIn")!.toString(), "Store").subscribe(
       historyPurchase => {
         this.historyPurchase = historyPurchase;
-        console.log(this.historyPurchase);
       });
     
    }

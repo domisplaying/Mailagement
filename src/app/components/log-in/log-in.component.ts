@@ -35,7 +35,6 @@ export class LogInComponent implements OnInit {
           this.authService.setSecureToken(this.loginForm.value.username);
           this.authService.setUserRole(this.results[0].role);
           this.modalService.open(login);
-          //this.router.navigateByUrl('/service'); //after logging in, where do I go?
         }
         else {
           this.modalService.open(invalid);

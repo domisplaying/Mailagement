@@ -12,11 +12,13 @@ import { myUser } from 'src/app/models/myUser';
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnInit {
-  //updateUserForm!: FormGroup;
-  newProfile!: myUser;
-  oldProfile!: myUser;
-  userId!: number;
   profile: any = {};
+
+  //mock data
+  //updateUserForm!: FormGroup;
+  // newProfile!: myUser;
+  // oldProfile!: myUser;
+  // userId!: number;
 
   constructor(private fb: FormBuilder, private userService: UserService,
     private modalService: NgbModal, private authService: AuthService, private router: Router) {
@@ -48,8 +50,23 @@ export class ProfileComponent implements OnInit {
       location.reload();
     })
   }
+  logoutUser(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/login');
 
-  onSubmit() {
+    //mock data
+    // sessionStorage.clear();
+  }
+  open(item: any) {
+    this.modalService.open(item);
+  }
+
+  // deleteUser(_id: number) {
+  //   this.userService.deleteUser(this.userId);
+  //   sessionStorage.clear();
+  // }
+  
+  //onSubmit() {
     // this.newProfile = new myUser();
 
     // this.newProfile.id = this.oldProfile.id;
@@ -64,21 +81,5 @@ export class ProfileComponent implements OnInit {
     // this.userService.updateUser(this.oldProfile.id, this.newProfile);
     // console.log(this.newProfile);
     // console.log(this.userService.getSpecificUser(this.userId));
-  }
-  // deleteUser(_id: number) {
-  //   this.userService.deleteUser(this.userId);
-  //   sessionStorage.clear();
-  // }
-  logoutUser(): void {
-    this.authService.logout();
-    //sessionStorage.clear();
-    this.router.navigateByUrl('/login');
-
-    //mock data
-    // sessionStorage.clear();
-  }
-  open(item: any) {
-    this.modalService.open(item);
-  }
-
+  //}
 }
