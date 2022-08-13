@@ -10,6 +10,7 @@ import { ServiceComponent } from './components/service/service.component';
 import { UpdatesComponent } from './components/updates/updates.component';
 import { ProfileComponent } from './components/profile/profile.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { UnauthorizedComponent } from './components/unauthorized/unauthorized.component';
 
 const routes: Routes = [
   {path: '', component: LogInComponent},
@@ -25,7 +26,8 @@ const routes: Routes = [
    data: {permission: {only: ["admin"]}}},
   {path: 'profile', component: ProfileComponent, canActivate: [AuthGuard],
     data: {permission: {only: ["user", "admin"]}}},
-  {path: 'details/:id', component: UserDetailsComponent}
+  {path: 'details/:id', component: UserDetailsComponent},
+  {path: 'unauthorized', component: UnauthorizedComponent}
 
 ];
 

@@ -23,6 +23,7 @@ import { StockService } from './services/stock.service';
 import { AuthService } from './services/auth.service';
 import { ProfileComponent } from './components/profile/profile.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { UnauthorizedComponent } from './components/unauthorized/unauthorized.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { UserDetailsComponent } from './components/user-details/user-details.com
     UpdatesComponent,
     ProfileComponent,
     UserDetailsComponent,
+    UnauthorizedComponent,
   ],
   imports: [
     BrowserModule,

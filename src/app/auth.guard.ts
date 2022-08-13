@@ -17,8 +17,7 @@ export class AuthGuard implements CanActivate {
       permission.only.includes(this.authService.getUserRole())) {
       return true;
     } else {
-      console.log("You are not authorized to access the page");
-      //this.router.navigateByUrl('/logout');
+      this.router.navigateByUrl('/unauthorized');
       return false; //this line has been added manually
     }
   }
