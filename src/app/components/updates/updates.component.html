@@ -15,10 +15,7 @@
                 Quantity: <input type="number" class="itemText" value={{item.quantity}} id={{item._id}}_quantity>
             </span>
             <br>
-            <span>
-                Image: <input type="text" class="itemText" value={{item.image}} id={{item._id}}_image>
-            </span>
-            <button class="editButton" (click)="updateStock(item._id)">Edit</button>
+            <button class="editButton" (click)="open(update); updateStock(item._id)">Edit</button>
             <button class="deleteButton" (click)="open(delete); deleteStock(item._id)">Delete</button>
         </div>
         <div class="container-fluid itemBox">
@@ -48,12 +45,6 @@
                     * Quantity should be more than 1
                 </p>
                 </div>
-                <p class="itemText">Image: <input type="text" formControlName="image" id="addItemImage"></p>
-                <div *ngIf="addStockForm.invalid">
-                    <p class="errorText" *ngIf="addStockForm.controls.image.dirty && addStockForm.controls.image.hasError('required')">
-                        * Please provide an Image
-                    </p>
-                </div>
                 <button class="myButton" type="submit" [disabled]="!addStockForm.valid">Add</button>
             </form>
         </div>
@@ -62,7 +53,7 @@
 
 <ng-template #confirmation let-modal>
     <div class="modal-header">
-        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click'); reload();">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
@@ -75,13 +66,32 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-dark" routerLink="/updates" routerLinkActive="activate"
-            (click)="modal.close('Save click');">Close</button>
+            (click)="modal.close('Save click'); reload();">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #update let-modal>
+    <div class="modal-header">
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click'); reload();">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-sm-6 col-sm-offset-3">
+                <p>Item has been updated successfully</p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" routerLink="/updates" routerLinkActive="activate"
+            (click)="modal.close('Save click'); reload();">Close</button>
     </div>
 </ng-template>
 
 <ng-template #delete let-modal>
     <div class="modal-header">
-        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click'); reload();">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
@@ -94,6 +104,6 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-dark" routerLink="/updates" routerLinkActive="activate"
-            (click)="modal.close('Save click');">Close</button>
+            (click)="modal.close('Save click'); reload();">Close</button>
     </div>
 </ng-template>

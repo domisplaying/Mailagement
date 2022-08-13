@@ -64,7 +64,6 @@
     <div class="container-fluid onlineStoreForm" *ngIf="!physicalMail">
         <div class="title">Online Store</div>
         <div class="container-fluid itemBox" *ngFor="let item of availableStock">
-            <img class="img-fluid itemImage" src="{{ item.image }}">
             <p>{{ item.name }}: {{ item.price | currency: "USD"}}</p>
             <p class="itemQuantity">{{ item.cart }}</p>
             <img class="img-fluid buttonImage" src="assets/up_arrow.png" (click)="upQuantity(item)">
@@ -81,6 +80,7 @@
                             * Please provide a Name
                         </p>
                     </div>
+                    <br>
                     <span class="details">Receiver's address</span>
                     <input type="text" formControlName="receiverAddress" id="receiverAddress"
                         placeholder="Your address">

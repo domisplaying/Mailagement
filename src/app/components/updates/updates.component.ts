@@ -34,14 +34,13 @@ export class UpdatesComponent implements OnInit {
       quantity: [null, [Validators.required, Validators.min(1)]],
       price: [null, [Validators.required, Validators.min(1)]],
       cart: null,
-      image: ["", Validators.required]
     })
   }
   onSubmit() {
     this.stockService.insertStock(this.addStockForm.value.name, this.addStockForm.value.quantity,
-      parseInt(this.addStockForm.value.price), 0, this.addStockForm.value.image).subscribe(
+      parseInt(this.addStockForm.value.price), 0).subscribe(
         results => {
-          location.reload();
+          //location.reload();
         }
       )
 
@@ -63,7 +62,6 @@ export class UpdatesComponent implements OnInit {
 
   deleteStock(id: number) {
     this.stockService.removeStock(id).subscribe(results => {
-      location.reload();
     })
   }
 
@@ -72,12 +70,14 @@ export class UpdatesComponent implements OnInit {
     var name = (document.getElementById(_id + '_name') as HTMLInputElement).value;
     var price = (document.getElementById(_id + '_price') as HTMLInputElement).value;
     var quantity = (document.getElementById(_id + '_quantity') as HTMLInputElement).value;
-    var image = (document.getElementById(_id + '_image') as HTMLInputElement).value;
-    this.stockService.updateStock(_id, name, parseInt(quantity), parseInt(price), cart, image).subscribe(
+    this.stockService.updateStock(_id, name, parseInt(quantity), parseInt(price), cart).subscribe(
       results => {
-        location.reload();
       }
     )
+  }
+
+  reload() {
+    location.reload();
   }
 
   // removeStock(id: number): void {
