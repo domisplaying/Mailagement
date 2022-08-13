@@ -48,7 +48,8 @@
                     * Quantity should be more than 1
                 </p>
                 </div>
-                <p class="itemText">Image: <input type="text" formControlName="image" id="addItemImage"></p>
+                <p class="itemText">Image: <input type="file" formControlName="image" id="addItemImage" (change)="onChange($event)">
+                <button (click)="onUpload()"></button>{{ this.shortLink }}</p>
                 <div *ngIf="addStockForm.invalid">
                     <p *ngIf="addStockForm.controls.image.dirty && addStockForm.controls.image.hasError('required')">
                         * Please provide an Image
