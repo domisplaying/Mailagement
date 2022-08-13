@@ -170,7 +170,7 @@ export class ServiceComponent implements OnInit {
     var price = 5
     this.serviceService.insertMail(username, type, date, receiverName, receiverAddress, senderName, senderAddress, price).subscribe(
       results => {
-        location.reload();
+        //location.reload();
       }
     )
     this.sendMailForm.reset();
