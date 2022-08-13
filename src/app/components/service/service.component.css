@@ -115,3 +115,9 @@
     margin: 5px;
     float: right;
 }
+
+.errorText {
+    font-size: 15px;
+    font-weight: 500;
+    color: #830E0D;
+}

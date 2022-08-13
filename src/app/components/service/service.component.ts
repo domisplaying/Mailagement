@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
@@ -45,10 +45,10 @@ export class ServiceComponent implements OnInit {
       userId: 0,
       type: "",
       date: "",
-      senderNameMail: "",
-      senderAddressMail: "",
-      receiverNameMail: "",
-      receiverAddressMail: "",
+      senderNameMail: ["", Validators.required],
+      senderAddressMail: ["", Validators.required],
+      receiverNameMail: ["", Validators.required],
+      receiverAddressMail: ["", Validators.required],
       price: 0
     })
     this.purchaseForm = this.fb.group({
@@ -58,8 +58,8 @@ export class ServiceComponent implements OnInit {
       date: "",
       items: [],
       quantity: [],
-      receiverName: "",
-      receiverAddress: "",
+      receiverName: ["", Validators.required],
+      receiverAddress: ["", Validators.required],
       price: 0
     })
   }
@@ -183,6 +183,7 @@ export class ServiceComponent implements OnInit {
   }
   sendMail() {
     this.physicalMail = true;
+    location.reload();
   }
 
   open(content: any) {

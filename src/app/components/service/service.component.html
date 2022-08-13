@@ -9,7 +9,7 @@
         <p class="text">Online Store</p>
     </div>
     <div class="container-fluid" *ngIf="physicalMail">
-        <form [formGroup]="sendMailForm" (ngSubmit)="onSubmitMail(); open(mailConfirmation)">
+        <form [formGroup]="sendMailForm" novalidate (ngSubmit)="onSubmitMail(); open(mailConfirmation)">
             <div class="title">Send Mail</div>
             <div class="content">
                 <div class="user-details">
@@ -17,28 +17,48 @@
                         <p class="title">Your details</p>
                         <span class="details">Sender's name</span>
                         <input type="text" formControlName="senderNameMail" id="senderNameMail" placeholder="Your name">
+                        <div *ngIf="sendMailForm.invalid">
+                            <p class="errorText" *ngIf="sendMailForm.controls.senderNameMail.dirty && sendMailForm.controls.senderNameMail.hasError('required')">
+                                * Please provide a Name
+                            </p>
+                        </div>
                     </div>
                     <div class="input-box">
                         <p class="title">Receiver's details</p>
                         <span class="details">Receiver's name</span>
                         <input type="text" formControlName="receiverNameMail" id="receiverNameMail"
                             placeholder="Name of the receiver of the mail">
+                        <div *ngIf="sendMailForm.invalid">
+                            <p class="errorText" *ngIf="sendMailForm.controls.receiverNameMail.dirty && sendMailForm.controls.receiverNameMail.hasError('required')">
+                                * Please provide a Name
+                            </p>
+                        </div>
                     </div>
                     <div class="input-box">
                         <span class="details">Sender's address</span>
                         <input type="text" formControlName="senderAddressMail" id="senderAddressMail"
                             placeholder="Your address">
+                        <div *ngIf="sendMailForm.invalid">
+                            <p class="errorText" *ngIf="sendMailForm.controls.senderAddressMail.dirty && sendMailForm.controls.senderAddressMail.hasError('required')">
+                                * Please provide an Address
+                            </p>
+                        </div>
                     </div>
                     <div class="input-box">
                         <span class="details">Receiver's address</span>
                         <input type="text" formControlName="receiverAddressMail" id="receiverAddressMail"
                             placeholder="Address of the receiver of the mail">
+                        <div *ngIf="sendMailForm.invalid">
+                            <p class="errorText" *ngIf="sendMailForm.controls.receiverAddressMail.dirty && sendMailForm.controls.receiverAddressMail.hasError('required')">
+                                * Please provide an Address
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
             <p class="title">Payment</p>
             <p class="text">Delivery service: $5.00</p>
-            <button class="myButton" type="submit">Submit</button>
+            <button class="myButton" [disabled]="!sendMailForm.valid" type="submit">Submit</button>
         </form>
     </div>
     <div class="container-fluid onlineStoreForm" *ngIf="!physicalMail">
@@ -50,15 +70,25 @@
             <img class="img-fluid buttonImage" src="assets/up_arrow.png" (click)="upQuantity(item)">
             <img class="img-fluid buttonImage" src="assets/down_arrow.png" (click)="downQuantity(item)">
         </div>
-        <form [formGroup]="purchaseForm" (ngSubmit)="onSubmitPurchase(); open(purchaseConfirmation)">
+        <form [formGroup]="purchaseForm" novalidate (ngSubmit)="onSubmitPurchase(); open(purchaseConfirmation)">
             <div class="user-details">
                 <div class="input-box">
                     <p class="title">Your details</p>
                     <span class="details">Sender's name</span>
                     <input type="text" formControlName="receiverName" id="receiverName" placeholder="Your name">
+                    <div *ngIf="purchaseForm.invalid">
+                        <p class="errorText" *ngIf="purchaseForm.controls.receiverName.dirty && purchaseForm.controls.receiverName.hasError('required')">
+                            * Please provide a Name
+                        </p>
+                    </div>
                     <span class="details">Sender's address</span>
                     <input type="text" formControlName="receiverAddress" id="receiverAddress"
                         placeholder="Your address">
+                    <div *ngIf="purchaseForm.invalid">
+                        <p class="errorText" *ngIf="purchaseForm.controls.receiverAddress.dirty && purchaseForm.controls.receiverAddress.hasError('required')">
+                            * Please provide an Address
+                        </p>
+                    </div>
                 </div>
                 <div class="input-box">
                     <div class="title">Payment</div>
@@ -74,7 +104,7 @@
                     <p class="text">Total cost: {{ totalPrice + 5 | currency:"USD"}}</p>
                 </div>
             </div>
-            <button *ngIf="totalPrice > 0" class="myButton" type="submit">Make
+            <button *ngIf="totalPrice > 0" [disabled]="!purchaseForm.valid" class="myButton" type="submit">Make
                 purchase!</button>
         </form>
     </div>

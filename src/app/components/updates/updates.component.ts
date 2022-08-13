@@ -37,7 +37,7 @@ export class UpdatesComponent implements OnInit {
     this.addStockForm = this.fb.group({
       id: 0,
       name: ["", Validators.required],
-      quantity: [0, [Validators.required, Validators.min(1)]],
+      quantity: [null, [Validators.required, Validators.min(1)]],
       price: [null, [Validators.required, Validators.min(1)]],
       cart: null,
       image: ["", Validators.required]
@@ -45,7 +45,7 @@ export class UpdatesComponent implements OnInit {
   }
   onSubmit() {
     this.stockService.insertStock(this.addStockForm.value.name, this.addStockForm.value.quantity,
-      this.addStockForm.value.price, 0, this.addStockForm.value.image).subscribe(
+      parseInt(this.addStockForm.value.price), 0, this.addStockForm.value.image).subscribe(
         results => {
           location.reload();
         }

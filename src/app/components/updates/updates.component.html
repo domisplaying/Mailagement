@@ -30,19 +30,18 @@
                         * Please provide a Name
                     </p>
                 </div>
-                <p class="itemText">Price: <input type="text" formControlName="price" id="addItemPrice"></p>
+                <p class="itemText">Price: <input type="number" formControlName="price" id="addItemPrice"></p>
                 <div *ngIf="addStockForm.invalid">
                     <p *ngIf="addStockForm.controls.price.dirty && addStockForm.controls.price.hasError('required')">
                         * Please provide a Price
                     </p>
                     <p *ngIf="addStockForm.controls.price.dirty && addStockForm.controls.price.hasError('min')">
                     * Price should be more than 1
-                </p>
+                    </p>
                 </div>
                 <p class="itemText">In stock: <input type="number" formControlName="quantity" id="addItemQuantity"></p>
                 <div *ngIf="addStockForm.invalid">
-                    <p *ngIf="addStockForm.controls.quantity.dirty && addStockForm.controls.quantity.hasError('required')
-                        && addStockForm.controls.quantity.hasError('min')">
+                    <p *ngIf="addStockForm.controls.quantity.dirty && addStockForm.controls.quantity.hasError('required')">
                         * Please provide a Quantity
                     </p>
                     <p *ngIf="addStockForm.controls.quantity.dirty && addStockForm.controls.quantity.hasError('min')">
