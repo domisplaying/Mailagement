@@ -113,13 +113,14 @@ export class ServiceComponent implements OnInit {
     )
     this.purchaseForm.reset();
 
+    console.log(this.availableStock);
     for (let i = 0; i < this.availableStock.length; i++) { //update stock quantity
       this.availableStock[i].quantity = this.availableStock[i].quantity - this.availableStock[i].cart
-      this.stockService.updateQuantity(this.availableStock[0]._id, this.availableStock[0].quantity).subscribe(
+      this.stockService.updateQuantity(this.availableStock[i]._id, this.availableStock[i].quantity).subscribe(
         results => {
         }
       )
-        this.availableStock[i].cart = 0 //clear the cart
+      this.availableStock[i].cart = 0 //clear the cart
     }
 
     this.totalPrice = 0;
