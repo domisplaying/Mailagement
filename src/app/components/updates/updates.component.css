@@ -81,3 +81,9 @@
     float: left;
     margin-right: 8px;
 }
+
+.errorText {
+    font-size: 15px;
+    font-weight: 500;
+    color: red;
+}

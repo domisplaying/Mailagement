@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StockService } from 'src/app/services/stock.service';
 import { inStock } from 'src/app/models/inStock';
@@ -27,21 +27,20 @@ export class UpdatesComponent implements OnInit {
      }
 
   ngOnInit(): void {
-    this.availableStock = this.stockService.getStock();
-    console.log(this.availableStock[0]);
-    console.log(this.availableStock[1]);
-    console.log(this.availableStock[2]);
-    console.log(this.availableStock.length);
-    console.log(this.availableStock);
-    this.latestStockId = this.stockService.getLatestStockId();
+    // this.availableStock = this.stockService.getStock();
+    // console.log(this.availableStock[0]);
+    // console.log(this.availableStock[1]);
+    // console.log(this.availableStock[2]);
+    // console.log(this.availableStock.length);
+    // console.log(this.availableStock);
+    // this.latestStockId = this.stockService.getLatestStockId();
     this.addStockForm = this.fb.group({
       id: 0,
-      name: "",
-      quantity: 0,
-      price: null,
+      name: ["", Validators.required],
+      quantity: [0, [Validators.required, Validators.min(1)]],
+      price: [null, [Validators.required, Validators.min(1)]],
       cart: null,
-      image: ""
-      
+      image: ["", Validators.required]
     })
   }
   onSubmit() {

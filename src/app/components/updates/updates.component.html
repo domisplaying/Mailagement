@@ -23,12 +23,39 @@
         </div>
         <div class="container-fluid itemBox">
             <div class="title">New item</div>
-            <form [formGroup]="addStockForm" (ngSubmit)="onSubmit(); open(confirmation)">
+            <form [formGroup]="addStockForm" novalidate (ngSubmit)="onSubmit(); open(confirmation)">
                 <p class="itemText">Name: <input type="text" formControlName="name" id="addItemName"></p>
+                <div *ngIf="addStockForm.invalid">
+                    <p class="errorText" *ngIf="addStockForm.controls.name.dirty && addStockForm.controls.name.hasError('required')">
+                        * Please provide a name
+                    </p>
+                </div>
                 <p class="itemText">Price: <input type="text" formControlName="price" id="addItemPrice"></p>
+                <div *ngIf="addStockForm.invalid">
+                    <p *ngIf="addStockForm.controls.price.dirty && addStockForm.controls.price.hasError('required')">
+                        * Please provide a price
+                    </p>
+                    <p *ngIf="addStockForm.controls.price.dirty && addStockForm.controls.price.hasError('min')">
+                    * Price should be more than 1
+                </p>
+                </div>
                 <p class="itemText">In stock: <input type="number" formControlName="quantity" id="addItemQuantity"></p>
+                <div *ngIf="addStockForm.invalid">
+                    <p *ngIf="addStockForm.controls.quantity.dirty && addStockForm.controls.quantity.hasError('required')
+                        && addStockForm.controls.quantity.hasError('min')">
+                        * Please provide a quantity
+                    </p>
+                    <p *ngIf="addStockForm.controls.quantity.dirty && addStockForm.controls.quantity.hasError('min')">
+                    * Quantity should be more than 1
+                </p>
+                </div>
                 <p class="itemText">Image: <input type="text" formControlName="image" id="addItemImage"></p>
-                <button class="myButton" type="submit">Add</button>
+                <div *ngIf="addStockForm.invalid">
+                    <p *ngIf="addStockForm.controls.image.dirty && addStockForm.controls.image.hasError('required')">
+                        * Please provide an image
+                    </p>
+                </div>
+                <button class="myButton" type="submit" [disabled]="!addStockForm.valid">Add</button>
             </form>
         </div>
     </div>
