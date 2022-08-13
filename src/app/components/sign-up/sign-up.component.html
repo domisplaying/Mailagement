@@ -1,35 +1,80 @@
 <div class="container-fluid signUpForm">
-  <form [formGroup]="signUpForm" (ngSubmit)="onSubmit(); open(registration)">
+  <form [formGroup]="signUpForm" novalidate (ngSubmit)="onSubmit(); open(registration)">
     <div class="title">Signup</div>
     <div class="content">
       <div class="user-details">
         <div class="input-box">
           <span class="details">Username</span>
           <input type="text" formControlName="username" id="username" placeholder="Enter your username">
+          <div *ngIf="signUpForm.invalid">
+            <p class="errorText" *ngIf="signUpForm.controls.username.dirty && signUpForm.controls.username.hasError('required')">
+                * Please provide a Username
+            </p>
+          </div>
         </div>
         <div class="input-box">
           <span class="details">First Name</span>
           <input type="text" formControlName="firstName" id="firstName" placeholder="Enter your first name">
+          <div *ngIf="signUpForm.invalid">
+            <p class="errorText" *ngIf="signUpForm.controls.firstName.dirty && signUpForm.controls.firstName.hasError('required')">
+                * Please provide a First Name
+            </p>
+          </div>
         </div>
         <div class="input-box">
           <span class="details">Address</span>
           <input type="text" formControlName="address" id="address" placeholder="Enter your address">
+          <div *ngIf="signUpForm.invalid">
+            <p class="errorText" *ngIf="signUpForm.controls.address.dirty && signUpForm.controls.address.hasError('required')">
+                * Please provide an Address
+            </p>
+          </div>
         </div>
         <div class="input-box">
           <span class="details">Last Name</span>
           <input type="text" formControlName="lastName" id="lastName" placeholder="Enter your last name">
+          <div *ngIf="signUpForm.invalid">
+            <p class="errorText" *ngIf="signUpForm.controls.lastName.dirty && signUpForm.controls.lastName.hasError('required')">
+                * Please provide a Last Name
+            </p>
+          </div>
         </div>
-        <div class="input-box">
+        <div formGroupName="pwSet" class="input-box">
           <span class="details">Password</span>
           <input type="password" formControlName="password" id="password" placeholder="Enter your password">
+          <div *ngIf="signUpForm.invalid">
+            <p *ngIf="signUpForm.get('pwSet')?.get('password')?.dirty && signUpForm.get('pwSet')?.get('password')?.hasError('required')">
+              * Please provide a password
+            </p>
+            <p *ngIf="signUpForm.get('pwSet')?.get('password')?.dirty && signUpForm.get('pwSet')?.get('password')?.hasError('minlength')">
+              * Password is too short
+            </p>
+          </div>
         </div>
         <div class="input-box">
           <span class="details">Email</span>
           <input type="email" formControlName="email" id="email" placeholder="Enter your email">
+          <div *ngIf="signUpForm.invalid">
+            <p class="errorText" *ngIf="signUpForm.controls.email.dirty && signUpForm.controls.email.hasError('required')">
+                * Please provide an Email
+            </p>
+            <p class="errorText" *ngIf="signUpForm.controls.email.dirty && signUpForm.controls.email.hasError('email')">
+              * Email is invalid
+          </p>
+          </div>
+        </div>
+        <div formGroupName="pwSet" class="input-box">
+          <span class="details">Re-type your Password</span>
+          <input type="password" formControlName="password2" id="password2" placeholder="Re-type your password">
+          <div *ngIf="signUpForm.invalid">
+            <p *ngIf="signUpForm.controls.pwSet.hasError('notmatch')">
+              * Passwords do not match
+            </p>
+          </div>
         </div>
       </div>
     </div>
-    <button class="myButton" type="submit">Register</button>
+    <button class="myButton" [disabled]="!signUpForm.valid" type="submit">Register</button>
   </form>
 </div>
 

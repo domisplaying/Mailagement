@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { passwordMatchValidator } from 'src/app/custom.validatos';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from 'src/app/services/user.service';
 import { myUser } from 'src/app/models/myUser';
@@ -21,21 +22,21 @@ export class SignUpComponent implements OnInit {
     private router: Router) { }
 
   ngOnInit(): void {
-    console.log("Does it work")
     this.latestUserId = this.userService.getLatestUserId();
-    console.log("Does it work")
-    console.log(this.latestUserId);
 
     this.signUpForm = this.fb.group({
-      username: '',
-      address: '',
-      password: '',
-      firstName: '',
-      lastName: '',
-      email: '',
+      username: ['', Validators.required],
+      address: ['', Validators.required],
+      pwSet: this.fb.group({
+        password: ['', [Validators.required, Validators.minLength(8)]],
+        password2: ['', Validators.required]
+      }, {validators: passwordMatchValidator}),
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       role: ''
     })
-  }
+  }     
 
   open(content: any) {
     this.modalService.open(content);
@@ -56,7 +57,7 @@ export class SignUpComponent implements OnInit {
 
     // this.userService.addUser(this.newUser);
 
-    this.authService.regUser(this.signUpForm.value.username, this.signUpForm.value.password,
+    this.authService.regUser(this.signUpForm.value.username, this.signUpForm.get('pwSet.password')?.value,
       this.signUpForm.value.address, this.signUpForm.value.firstName, this.signUpForm.value.lastName,
       this.signUpForm.value.email, 'user').subscribe();
     //this.router.navigateByUrl('/login');
