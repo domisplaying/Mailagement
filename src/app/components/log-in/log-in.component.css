@@ -57,3 +57,14 @@ span.details{
 .user-details .input-box input:valid{
     border-color: #830E0D;
 }
+
+.errorText {
+    margin-left: auto;
+    margin-right: 18%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 15px;
+    color: #830E0D;
+}
