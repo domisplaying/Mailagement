@@ -47,7 +47,7 @@ import { UnauthorizedComponent } from './components/unauthorized/unauthorized.co
     BrowserAnimationsModule,
     MatToolbarModule,
     MatButtonModule,
-    HttpClientModule,
+    HttpClientModule
   ],
   providers: [UserService, StockService, ServiceService, AuthService],
   bootstrap: [AppComponent]
