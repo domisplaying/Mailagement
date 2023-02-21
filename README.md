@@ -2,7 +2,7 @@
 
 Mailagement is a web application that allows users to send physical mail online
 
-## Motivation
+## Context
 
 This is a project for my FWEB (Full Stack Web Development) school subject about the use of MEAN stack
 
