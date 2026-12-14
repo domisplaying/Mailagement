@@ -5,8 +5,8 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class AuthService {
-  regUserUrl: string = "http://localhost:3000/api/reguser/";
-  authuser: string = "http://localhost:3000/api/authuser/";
+  regUserUrl: string = "/api/reguser";
+  authuser: string = "/api/authuser";
 
   constructor(private http: HttpClient) { }
 

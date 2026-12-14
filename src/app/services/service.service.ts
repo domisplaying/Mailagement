@@ -108,8 +108,8 @@ export class ServiceService {
 
   constructor(private http: HttpClient) { }
 
-  url: string = "http://localhost:3000/api/services";
-  urlHistory: string = "http://localhost:3000/api/history";
+  url: string = "/api/services";
+  urlHistory: string = "/api/history";
 
   insertMail(username: string, type: string, date: string, receiverName: string, receiverAddress: string,
     senderName: string, senderAddress: string, price: number) {

@@ -46,8 +46,8 @@ export class UserService {
 
   constructor(private http: HttpClient) { }
 
-  url: string = "http://localhost:3000/api/users";
-  urlRoles: string = "http://localhost:3000/api/roles";
+  url: string = "/api/users";
+  urlRoles: string = "/api/roles";
 
   getProfile(username: string) {
     return this.http.post<any[]>(this.url, {

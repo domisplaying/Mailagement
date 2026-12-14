@@ -31,8 +31,8 @@ export class StockService {
 
   constructor(private http: HttpClient) { }
 
-  url: string = "http://localhost:3000/api/stocks";
-  urlQuantity: string = "http://localhost:3000/api/quantity";
+  url: string = "/api/stocks";
+  urlQuantity: string = "/api/quantity";
 
   insertStock(name: string, quantity: number, price: number, cart: 0) {
     return this.http.post<any[]>(this.url, { 'name': name, "quantity": quantity, "price": price, "cart": cart});
