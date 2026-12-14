@@ -2,6 +2,8 @@
 
 A full-stack MEAN web application enabling users to schedule physical mail deliveries, buy mailing supplies (envelopes & stamps), track order history, and manage user accounts and roles.
 
+**Live Demo:** [https://mailagement.onrender.com/](https://mailagement.onrender.com/)
+
 > **Embedded Demo Datastore:** When `MONGODB_URI` is not configured, [`server/routes/api.js`](server/routes/api.js) automatically launches a seeded in-memory MongoDB-compatible datastore with demo `user` and `admin` accounts, inventory stocks, and sample order history so the app works immediately without external database setup.
 
 ## Context
